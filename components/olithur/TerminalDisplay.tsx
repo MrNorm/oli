@@ -65,7 +65,7 @@ interface TerminalTextLineProps {
 
 /** Determines whether a line looks like a section heading (e.g. followed by === or all-caps short line). */
 function isHeadingLine(text: string): boolean {
-  return /^[A-Z][A-Z\s/\-]{3,}$/.test(text.trim()) && text.trim().length < 40;
+  return /^[A-Z][A-Z\s/-]{3,}$/.test(text.trim()) && text.trim().length < 40;
 }
 
 function TerminalTextLine({

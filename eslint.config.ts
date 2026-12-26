@@ -7,6 +7,8 @@ export default tseslint.config(
   {
     ignores: [
       "dist/*",
+      // GraphQL Codegen output
+      "lib/generated/*",
       // Temporary compiled files
       "**/*.ts.build-*.mjs",
 

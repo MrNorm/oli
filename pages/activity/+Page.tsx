@@ -291,7 +291,7 @@ export default function ActivityPage() {
                         />
                       );
                     } else if (item.type === 'photo') {
-                      return (
+                      return item.data.photo ? (
                         <DailyPhotoItem
                           key={item.id}
                           id={item.data.id}
@@ -301,7 +301,7 @@ export default function ActivityPage() {
                           caption={item.data.caption}
                           location={item.data.location}
                         />
-                      );
+                      ) : null;
                     }
                     return null;
                   })}

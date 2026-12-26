@@ -19,7 +19,7 @@ export function TerminalInput({
 }: TerminalInputProps) {
   const [value, setValue] = useState("");
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
-  const [historyIndex, setHistoryIndex] = useState(-1);
+  const [, setHistoryIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Auto-focus when enabled

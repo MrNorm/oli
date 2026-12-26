@@ -28,7 +28,7 @@ function seededRand(seed: number) {
 
 const REFLECTION_LIGHTS: ReflectionLight[] = (() => {
   const rand = seededRand(0xdeadbeef);
-  return Array.from({ length: 42 }, (_, i) => {
+  return Array.from({ length: 42 }, () => {
     // Upper 70% of screen, full width
     const top  = rand() * 70;
     const left = rand() * 92 + 2;

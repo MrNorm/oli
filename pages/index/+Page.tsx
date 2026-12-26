@@ -24,11 +24,11 @@ export default function Page() {
   const aboutMe = homepage?.aboutMe;
   
   // Combine all timeline items and sort by date
-  const timelineItems: Array<{
-    type: 'megabyte' | 'photo' | 'byte';
-    date: string;
-    data: any;
-  }> = [];
+  const timelineItems: Array<
+    | { type: 'megabyte'; date: string; data: (typeof featuredMegabytes)[number] }
+    | { type: 'photo'; date: string; data: (typeof dailyPhotos)[number] }
+    | { type: 'byte'; date: string; data: (typeof recentBytes)[number] }
+  > = [];
   
   featuredMegabytes.forEach((megabyte) => {
     timelineItems.push({

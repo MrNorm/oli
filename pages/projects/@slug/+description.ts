@@ -1,5 +1,8 @@
+import type { PageContext } from "vike/types";
+import type { Data } from "./+data";
+
 // Environment: server, client
-export default (pageContext) => {
+export default (pageContext: PageContext<Data>) => {
   if (!pageContext.data.project) {
     return "Project not found";
   }

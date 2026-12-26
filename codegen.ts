@@ -5,21 +5,9 @@ const config: CodegenConfig = {
   documents: ['**/*.tsx', '**/*.ts', '!lib/generated/**/*'],
   ignoreNoDocuments: true,
   generates: {
-    './lib/generated/': {
-      preset: 'client',
-      plugins: [
-        'typescript',
-        'typescript-operations',
-        'typescript-react-apollo',
-      ],
-      config: {
-        withHooks: true,
-        withComponent: false,
-        withHOC: false,
-      },
-    },
-    './lib/generated/introspection.json': {
-      plugins: ['introspection'],
+    // Only the types are used; the queries themselves live in lib/queries.ts
+    './lib/generated/graphql.ts': {
+      plugins: ['typescript', 'typescript-operations'],
     },
   },
 };
