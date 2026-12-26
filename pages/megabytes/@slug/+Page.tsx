@@ -26,7 +26,7 @@ export default function MegabytePage() {
             <h1 className="text-6xl font-bold text-foreground">404</h1>
             <h2 className="text-2xl font-semibold text-foreground/90">Megabyte Not Found</h2>
             <p className="text-foreground/70 text-lg">
-              This megabyte doesn't exist or has been removed.
+              This megabyte doesn&apos;t exist or has been removed.
             </p>
           </div>
           
@@ -62,7 +62,7 @@ export default function MegabytePage() {
 
       <div className="relative z-10">
         {/* Hero Image */}
-        {megabyte.featuredImage && (
+        {megabyte.featuredImage?.url && (
           <div className="w-full h-[50vh] bg-muted relative">
             <OptimizedImage 
               src={megabyte.featuredImage.url}

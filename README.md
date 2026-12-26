@@ -87,6 +87,7 @@ Requires Wrangler authentication. See `wrangler.jsonc` for configuration.
 - `pnpm preview` - Preview production build locally
 - `pnpm deploy` - Deploy to Cloudflare
 - `pnpm lint` - Run ESLint
+- `pnpm typecheck` - Check types (run `pnpm codegen` first)
 - `pnpm codegen` - Generate GraphQL types
 
 ## License

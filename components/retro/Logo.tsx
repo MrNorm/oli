@@ -219,10 +219,9 @@ export const Logo: React.FC<LogoProps> = ({
               animation: `logoShake ${copy.duration}s infinite`,
               animationDelay: `${copy.delay}s`,
               opacity: 0.4 + (copy.id === 0 ? 0.6 : 0),
-              // @ts-ignore
               '--shake-x': `${copy.x}px`,
               '--shake-y': `${copy.y}px`,
-            }}
+            } as React.CSSProperties}
           >
             {logoSvg}
           </div>
