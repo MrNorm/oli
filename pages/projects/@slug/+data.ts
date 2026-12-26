@@ -1,3 +1,4 @@
+import { render } from "vike/abort";
 import type { PageContext } from "vike/types";
 import { apolloClient } from "@/lib/apollo-client";
 import { GET_PROJECT } from "@/lib/queries";
@@ -15,11 +16,7 @@ export async function data(pageContext: PageContext) {
 
   const project = data?.Projects?.docs?.[0];
 
-  if (!project) {
-    return {
-      project: null,
-    };
-  }
+  if (!project) throw render(404);
 
   return {
     project: {

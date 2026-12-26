@@ -70,10 +70,8 @@ export function useTerminal() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: trimmed }),
       })
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.json() as Promise<{ reply?: string; error?: string }>;
-        })
+        // Refusals (rate limit, message too long, budget reached) also carry a message to show
+        .then((res) => res.json() as Promise<{ reply?: string; error?: string }>)
         .then((data) => {
           if (data.error) {
             addLines([
@@ -85,6 +83,8 @@ export function useTerminal() {
               .split("\n")
               .map((line) => ({ text: line.toUpperCase(), type: "response" as const }));
             addLines([...lines, { text: "", type: "response" }]);
+          } else {
+            throw new Error("Terminal response had no reply");
           }
         })
         .catch(() => {

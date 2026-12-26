@@ -1,5 +1,5 @@
 import { type CSSProperties } from "react";
-import { cn } from "@/lib/utils";
+import { cn, hashString, seededRandom } from "@/lib/utils";
 
 // ── Panel grid ────────────────────────────────────────────────────
 const PANEL_COLS = 6;
@@ -45,25 +45,31 @@ export interface PanelData {
   lights: LightDef[];
 }
 
-function makeLight(): LightDef {
+function makeLight(rand: () => number): LightDef {
   // ~50% of lights permanently dark
-  if (Math.random() < 0.50) return { mode: "off", delay: 0 };
-  const cluster = Math.floor(Math.random() * N_CLUSTERS);
+  if (rand() < 0.50) return { mode: "off", delay: 0 };
+  const cluster = Math.floor(rand() * N_CLUSTERS);
   // Small jitter within cluster so it feels organic, not robotic
-  const jitter = (Math.random() - 0.5) * 0.15;
+  const jitter = (rand() - 0.5) * 0.15;
   return {
     mode: "cluster",
     delay: parseFloat((CLUSTER_DELAYS[cluster] + jitter).toFixed(3)),
   };
 }
 
+/** Lights for one panel, always the same for a given panel id. */
+function makeLights(id: number, length: number): LightDef[] {
+  const rand = seededRandom(hashString(`panel-${id}`));
+  return Array.from({ length }, () => makeLight(rand));
+}
+
 export function makePanel(id: number): PanelData {
-  return { id, type: "full", lights: Array.from({ length: L_COLS * L_ROWS }, makeLight) };
+  return { id, type: "full", lights: makeLights(id, L_COLS * L_ROWS) };
 }
 
 /** Slim panel: 10 lights in a single row (sandwiched between 2 pyramid rows). */
 export function makeSlimPanel(id: number): PanelData {
-  return { id, type: "slim", lights: Array.from({ length: SL_COLS }, makeLight) };
+  return { id, type: "slim", lights: makeLights(id, SL_COLS) };
 }
 
 /** Blank panel: no pyramid content — just the raised outer border. */

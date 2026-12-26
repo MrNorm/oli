@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn, hashString, seededRandom } from "@/lib/utils";
 import { HTMLAttributes, useMemo } from "react";
 
 interface VHSTapeSpineProps extends HTMLAttributes<HTMLDivElement> {
@@ -6,6 +6,33 @@ interface VHSTapeSpineProps extends HTMLAttributes<HTMLDivElement> {
   mainTextColor?: string;
   subtitleText?: string | null;
   upsideDown?: boolean;
+}
+
+const CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+function makeTapeDetails(seedText: string) {
+  const rand = seededRandom(hashString(seedText));
+  const randomChars = (length: number) =>
+    Array.from({ length }, () => CHARS[Math.floor(rand() * CHARS.length)]).join("");
+
+  const stickerCount = Math.floor(rand() * 5); // 0-4 stickers
+
+  return {
+    stickers: Array.from({ length: stickerCount }, (_, i) => ({
+      char: randomChars(1),
+      rotation: 270 + (rand() * 24 - 12), // 258-282 degrees for more variation
+      top: 10 + (i * 70 / stickerCount) + rand() * 15, // Spread vertically with more randomness
+      right: 1 + rand() * 3, // Horizontal spread (1-4rem from right)
+    })),
+    // XXX-XXXX, XXXXXX or XXXXXXX
+    serialNumber: rand() > 0.5
+      ? `${randomChars(3)}-${randomChars(4)}`
+      : randomChars(rand() > 0.5 ? 6 : 7),
+    labelOffset: {
+      horizontal: rand() * 40 - 20, // -20px to +20px horizontal shift
+      angle: rand() * 2.4 - 1.2, // -1.2 to +1.2 degrees (both CW and CCW)
+    },
+  };
 }
 
 export function VHSTapeSpine({
@@ -16,51 +43,11 @@ export function VHSTapeSpine({
   className,
   ...props
 }: VHSTapeSpineProps) {
-  // Generate random stickers (0-4) with slight angle variations
-  const stickers = useMemo(() => {
-    const count = Math.floor(Math.random() * 5); // 0-4 stickers
-    const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    
-    return Array.from({ length: count }, (_, i) => ({
-      char: chars[Math.floor(Math.random() * chars.length)],
-      rotation: 270 + (Math.random() * 24 - 12), // 258-282 degrees for more variation
-      top: 10 + (i * 70 / count) + Math.random() * 15, // Spread vertically with more randomness
-      right: 1 + Math.random() * 3, // Horizontal spread (1-4rem from right)
-    }));
-  }, []);
-
-  // Generate random serial number (6-8 chars with occasional hyphen)
-  const serialNumber = useMemo(() => {
-    const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    const hasHyphen = Math.random() > 0.5;
-    
-    if (hasHyphen) {
-      // Format: XXX-XXXX
-      const part1 = Array.from({ length: 3 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-      const part2 = Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-      return `${part1}-${part2}`;
-    } else {
-      // Format: XXXXXX or XXXXXXX
-      const length = Math.random() > 0.5 ? 6 : 7;
-      return Array.from({ length }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-    }
-  }, []);
-
-  // Random label positioning variations
-  const labelOffset = useMemo(() => ({
-    horizontal: Math.random() * 40 - 20, // -20px to +20px horizontal shift
-    angle: (Math.random() * 2.4 - 1.2) // -1.2 to +1.2 degrees (both CW and CCW)
-  }), []);
+  // Each tape gets its own look, always the same for the same text
+  const { stickers, serialNumber, labelOffset } = useMemo(() => makeTapeDetails(mainText), [mainText]);
 
   return (
     <div className={cn("relative w-full max-w-3xl", className)} {...props}>
-      {/* Add Google Fonts */}
-      <style>
-        {`
-          @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Indie+Flower&display=swap');
-        `}
-      </style>
-
       {/* Main tape body - wide and shallow */}
       <div 
         className="relative w-full h-16 sm:h-20 md:h-24 bg-[#1a1a1a] overflow-hidden"

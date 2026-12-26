@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { cn, seededRandom } from "@/lib/utils";
 
 // ── Reflected room lights on the glass ───────────────────────────
 // Stable positions generated once — scattered across the screen surface,
@@ -20,14 +20,8 @@ interface ReflectionLight {
   blur: number;
 }
 
-// Seeded pseudo-random so positions are stable across renders
-function seededRand(seed: number) {
-  let s = seed;
-  return () => { s = (s * 1664525 + 1013904223) & 0xffffffff; return (s >>> 0) / 0xffffffff; };
-}
-
 const REFLECTION_LIGHTS: ReflectionLight[] = (() => {
-  const rand = seededRand(0xdeadbeef);
+  const rand = seededRandom(0xdeadbeef);
   return Array.from({ length: 42 }, () => {
     // Upper 70% of screen, full width
     const top  = rand() * 70;

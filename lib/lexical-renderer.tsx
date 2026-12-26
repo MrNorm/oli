@@ -1,4 +1,5 @@
 import React from 'react';
+import { OptimizedImage } from '@/components/OptimizedImage';
 
 /**
  * Centralized Lexical Block Editor Renderer
@@ -46,6 +47,12 @@ export function renderLexicalContent(content: any): React.ReactNode {
       }
       if (format & 2) { // italic
         result = <em>{result}</em>;
+      }
+      if (format & 4) { // strikethrough
+        result = <s>{result}</s>;
+      }
+      if (format & 8) { // underline
+        result = <u>{result}</u>;
       }
       
       return <span key={index}>{result}</span>;
@@ -132,6 +139,7 @@ export function renderLexicalContent(content: any): React.ReactNode {
         );
         
       case 'link':
+      case 'autolink':
         return (
           <a 
             key={index}
@@ -145,6 +153,30 @@ export function renderLexicalContent(content: any): React.ReactNode {
           </a>
         );
         
+      case 'linebreak':
+        return <br key={index} />;
+
+      case 'horizontalrule':
+        return <hr key={index} className="my-12 border-t-2 border-border" />;
+
+      case 'upload': {
+        // The CMS replaces the media id with the media itself when it is public
+        const media = node.value;
+        if (!media?.url || !media.mimeType?.startsWith('image/')) return null;
+        return (
+          <OptimizedImage
+            key={index}
+            src={media.url}
+            alt={media.alt ?? ''}
+            width={media.width ?? undefined}
+            height={media.height ?? undefined}
+            responsive="medium"
+            sizes="(min-width: 1024px) 800px, 100vw"
+            className="my-8 mx-auto max-w-full h-auto rounded-lg"
+          />
+        );
+      }
+
       default:
         // Handle unknown nodes by rendering children
         if (node.children) {
