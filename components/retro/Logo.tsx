@@ -1,6 +1,18 @@
 import React from 'react';
-import { cn } from '@/lib/utils';
+import { cn, seededRandom } from '@/lib/utils';
 import packageJson from '../../package.json';
+
+// Displaced copies for the electrocuted animation's segment distortion
+const DISPLACED_COPIES = (() => {
+  const rand = seededRandom(6000);
+  return Array.from({ length: 6 }, (_, i) => ({
+    id: i,
+    x: (rand() - 0.5) * 10,
+    y: (rand() - 0.5) * 3,
+    delay: rand() * 0.15,
+    duration: 0.12 + rand() * 0.08,
+  }));
+})();
 
 interface LogoProps {
   variant?: 'icon' | 'header' | 'footer' | 'logo';
@@ -75,15 +87,6 @@ export const Logo: React.FC<LogoProps> = ({
     if (!animated) {
       return logoSvg;
     }
-
-    // Generate multiple displaced copies for segment distortion effect
-    const displacedCopies = Array.from({ length: 6 }, (_, i) => ({
-      id: i,
-      x: (Math.random() - 0.5) * 10,
-      y: (Math.random() - 0.5) * 3,
-      delay: Math.random() * 0.15,
-      duration: 0.12 + Math.random() * 0.08
-    }));
 
     return (
       <div className="relative inline-block" style={{ width, height }}>
@@ -211,7 +214,7 @@ export const Logo: React.FC<LogoProps> = ({
         `}</style>
 
         {/* Multiple displaced copies for violent shake effect */}
-        {displacedCopies.map((copy) => (
+        {DISPLACED_COPIES.map((copy) => (
           <div
             key={copy.id}
             className="absolute inset-0"

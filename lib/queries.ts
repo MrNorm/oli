@@ -52,8 +52,8 @@ export const GET_HOMEPAGE_DATA = gql`
       }
     }
     
-    # Projects for VHS tape collection
-    projects: Projects(sort: "-createdAt") {
+    # Projects for VHS tape collection (limit 0 returns all of them)
+    projects: Projects(limit: 0, sort: "-createdAt") {
       docs {
         id
         slug

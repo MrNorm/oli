@@ -1,4 +1,4 @@
-import { type CSSProperties, useCallback, useEffect, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useSyncExternalStore } from "react";
 import { CRTScreen } from "./CRTScreen";
 import { TerminalDisplay } from "./TerminalDisplay";
 import { TerminalInput } from "./TerminalInput";
@@ -15,19 +15,17 @@ type ColCount = 6 | 4 | 2;
 
 /** Resolves 6/4/2 columns from the current viewport width. */
 function getColCount(): ColCount {
-  if (typeof window === "undefined") return 6;
   return window.innerWidth >= 1536 ? 6 : window.innerWidth >= 768 ? 4 : 2;
 }
 
-/** Updates column count reactively on resize. */
+function subscribeToResize(onChange: () => void) {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+}
+
+/** Column count for the current viewport; the server renders the 6-column room. */
 function useRoomCols(): ColCount {
-  const [cols, setCols] = useState<ColCount>(getColCount);
-  useEffect(() => {
-    const update = () => setCols(getColCount());
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-  return cols;
+  return useSyncExternalStore<ColCount>(subscribeToResize, getColCount, () => 6);
 }
 
 // ── Tile pools — created once at module level for stable animations ──

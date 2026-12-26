@@ -45,17 +45,13 @@ export async function fetchMegabytes(limit = 10, page = 1) {
   }
 }
 
+/** Returns null when there is no such megabyte. Throws when the CMS can't be reached. */
 export async function fetchMegabyteBySlug(slug: string) {
-  try {
-    const { data } = await apolloClient.query<GetMegabyteQuery>({
-      query: GET_MEGABYTE,
-      variables: { slug },
-    });
-    return data?.Megabytes?.docs?.[0] ?? null;
-  } catch (error) {
-    console.error('Error fetching megabyte:', error);
-    return null;
-  }
+  const { data } = await apolloClient.query<GetMegabyteQuery>({
+    query: GET_MEGABYTE,
+    variables: { slug },
+  });
+  return data?.Megabytes?.docs?.[0] ?? null;
 }
 
 export async function fetchBytes(limit = 10, page = 1) {
