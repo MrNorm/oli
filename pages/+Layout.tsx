@@ -34,7 +34,6 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/career", label: "Career" },
   { href: "/activity", label: "Activity" },
-  { href: "/olithur", label: "OLI/TH/UR" },
 ];
 
 function Header() {
