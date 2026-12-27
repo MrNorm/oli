@@ -79,7 +79,10 @@ function Footer() {
       <a href="/megabytes/welcome#how-this-was-made" className="text-link inline-flex min-h-11 items-center">
         How this site was made
       </a>
-      <p className="text-[15px] text-muted-foreground ml-auto">© {new Date().getFullYear()} Oliver Northam</p>
+      <a href="/rss.xml" target="_blank" className="text-link inline-flex min-h-11 items-center">
+        RSS
+      </a>
+      <p className="text-[15px] text-muted-foreground sm:ml-auto">© {new Date().getFullYear()} Oliver Northam</p>
     </footer>
   );
 }
