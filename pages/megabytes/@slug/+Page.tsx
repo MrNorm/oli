@@ -30,8 +30,8 @@ export default function MegabytePage() {
       </header>
 
       <div className="paper">
-        <div className="page-width pt-12 pb-24">
-          <a href="/activity" className="text-link">Back to activity</a>
+        <div className="page-width pt-6 pb-16 md:pt-10 md:pb-24">
+          <a href="/activity" className="text-link-lone">Back to activity</a>
 
           {megabyte.featuredImage?.url && (
             <OptimizedImage
@@ -45,16 +45,16 @@ export default function MegabytePage() {
             />
           )}
 
-          <div className="mt-12 grid gap-x-14 gap-y-10 lg:grid-cols-[200px_minmax(0,1fr)]">
+          <div className="mt-6 md:mt-10 grid gap-x-14 gap-y-10 lg:grid-cols-[200px_minmax(0,1fr)]">
             {tableOfContents.length > 0 && (
               <nav aria-labelledby="contents" className="lg:sticky lg:top-8 lg:self-start">
                 <h2 id="contents" className="font-semibold">Contents</h2>
-                <ul className="mt-2 space-y-1.5 text-muted-foreground">
+                <ul className="mt-1 text-muted-foreground">
                   {tableOfContents.map((item, index) => (
                     <li key={index} className={item.tag === 'h3' ? 'ml-3' : ''}>
                       <a
                         href={`#${item.text.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`}
-                        className="underline-offset-4 hover:text-foreground hover:underline"
+                        className="inline-flex min-h-9 items-center underline-offset-4 hover:text-foreground hover:underline"
                       >
                         {item.text}
                       </a>

@@ -152,7 +152,7 @@
 
 /* Menu links and filters: a solid block marks the current one, like a VCR menu */
 @utility menu-block {
-  @apply focus-ring inline-flex min-h-11 items-center px-3 text-lg font-semibold;
+  @apply focus-ring inline-flex min-h-11 items-center px-[clamp(5px,2vw,8px)] text-base font-semibold sm:px-3 sm:text-lg;
   &:hover,
   &[aria-current],
   &[aria-pressed="true"] {
@@ -195,6 +195,11 @@
   &:hover {
     text-decoration-thickness: 4px;
   }
+}
+
+/* A text link on a line of its own, tall enough to tap */
+@utility text-link-lone {
+  @apply text-link inline-flex min-h-11 items-center;
 }
 
 /* Project cards: windows on a 90s desktop. The one in use has a red title bar. */

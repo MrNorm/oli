@@ -22,7 +22,7 @@ export function DailyPhotoItem({ title, date, photo, caption, location }: DailyP
       <div className="grid gap-x-12 gap-y-7 pt-2 md:grid-cols-2 md:items-center">
         <LinedPhoto photo={photo} />
         <div className="space-y-4">
-          <h3 className="block-type text-[clamp(52px,6vw,76px)]">
+          <h3 className="block-type text-[clamp(52px,6vw,76px)] text-balance">
             <BlockTitle>{title}</BlockTitle>
           </h3>
           {caption && <p>{caption}</p>}

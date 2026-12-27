@@ -13,7 +13,7 @@ export default function Page() {
             ? "The page you're looking for doesn't exist or has moved."
             : "An unexpected error occurred. Please try again later."}
         </p>
-        <a href="/" className="text-link">Back to the homepage</a>
+        <a href="/" className="text-link-lone">Back to the homepage</a>
       </section>
     </>
   );

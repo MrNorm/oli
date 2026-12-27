@@ -144,8 +144,8 @@ export default function ActivityPage() {
         Activity
       </PageHeading>
 
-      <div className="page-width flex flex-wrap gap-x-10 gap-y-2 pb-12">
-        <div role="group" aria-label="Filter by type" className="-ml-3 flex flex-wrap">
+      <div className="page-width flex flex-wrap gap-x-10 gap-y-2 pb-8 md:pb-12">
+        <div role="group" aria-label="Filter by type" className="flex flex-wrap">
           {TYPE_FILTERS.map(({ value, label }) => (
             <button
               key={value}
@@ -157,22 +157,24 @@ export default function ActivityPage() {
             </button>
           ))}
         </div>
-        <div role="group" aria-label="Filter by year" className="-ml-3 flex flex-wrap">
-          {(['all', ...availableYears] as const).map((year) => (
-            <button
-              key={year}
-              onClick={() => handleYearChange(year)}
-              aria-pressed={selectedYear === year}
-              className="menu-block"
-            >
-              {year === 'all' ? 'All years' : year}
-            </button>
-          ))}
-        </div>
+        {availableYears.length > 1 && (
+          <div role="group" aria-label="Filter by year" className="flex flex-wrap">
+            {(['all', ...availableYears] as const).map((year) => (
+              <button
+                key={year}
+                onClick={() => handleYearChange(year)}
+                aria-pressed={selectedYear === year}
+                className="menu-block"
+              >
+                {year === 'all' ? 'All years' : year}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="paper">
-        <div className="page-width pt-14 pb-24">
+        <div className="page-width pt-10 pb-16 md:pt-14 md:pb-24">
           {itemsByMonth.map((monthGroup) => (
             <section key={monthGroup.key} className="mt-16 first:mt-0">
               <h2 className="mb-6 text-xl font-semibold">{monthGroup.label}</h2>
