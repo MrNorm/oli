@@ -79,19 +79,6 @@ export default function Page() {
           )}
         </section>
       )}
-
-      <section className="page-width pb-20">
-        <a
-          href="/olithur"
-          className="m-3.5 block max-w-[640px] rounded-[18px] bg-[#0a120b] p-6 font-mono text-[#6ae07b] shadow-[0_0_0_12px_#c5b594,0_0_0_14px_#8f8163] sm:p-10"
-        >
-          OLI/TH/UR 6000
-          <br />
-          &gt; ASK ME ABOUT OLIVER
-          <br />
-          <span className="underline underline-offset-4">OPEN TERMINAL</span>
-        </a>
-      </section>
     </>
   );
 }
