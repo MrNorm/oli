@@ -1,7 +1,13 @@
 // Newest first
 const JOBS = [
   {
-    when: "Previously",
+    when: "Since September 2026",
+    title: "Head of AI Strategy and Enablement, Evolution Funding",
+    href: "https://www.evolutionfunding.com",
+    description: "Innovation wants to go faster. Governance and security would like a word first. I love the challenge of balancing the two.",
+  },
+  {
+    when: "Before that",
     title: "Head of Engineering, Evolution Funding",
     href: "https://www.evolutionfunding.com",
     description: "Automotive finance, in Chesterfield. Helped guide a major technology transformation.",
@@ -45,7 +51,7 @@ export default function CareerPage() {
         </h1>
         <p className="max-w-[35em] text-lg text-muted-foreground sm:text-xl">
           I&apos;ve worked in software since 2009, first as an engineer and then leading engineering
-          teams. My work now focuses on AI.
+          teams.
         </p>
       </section>
 

@@ -35,7 +35,7 @@ export default function Page() {
       {/* The About text from the CMS introduces Oli further down, so don't repeat it here */}
       <section className="page-width pt-10 pb-12 sm:pt-20 sm:pb-14">
         <h1 className="page-title max-w-[17em]">
-          I went from writing software to leading engineering teams. Now my work focuses on AI.
+          I went from writing software to leading engineering teams. Now I lead AI strategy and enablement at Evolution Funding.
         </h1>
       </section>
 
