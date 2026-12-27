@@ -29,3 +29,11 @@
   font-display: swap;
   src: url('./FamiljenGrotesk-Variable-Italic.woff2') format('woff2');
 }
+
+@font-face {
+  font-family: 'League Gothic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./LeagueGothic-Regular.woff2') format('woff2');
+}

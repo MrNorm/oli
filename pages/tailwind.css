@@ -5,6 +5,11 @@
 
 :root {
   --radius: 0.625rem;
+
+  /* The site's palette. Red is the only accent. */
+  --red: #e0170c;
+  --silver: #c8c8c5;
+
   /* 80s Pastel Color Palette */
   --retro-dark: #1a1a1d;
   --retro-teal: #4ecdc4;
@@ -15,24 +20,24 @@
   --retro-magenta: #c77dff;
   --retro-pink: #ff6b9d;
   
-  --background: #1c1b1a;
-  --foreground: #ebe8e2;
-  --card: #242321;
-  --card-foreground: #ebe8e2;
-  --popover: #242321;
-  --popover-foreground: #ebe8e2;
-  --primary: #6fd3cb;
-  --primary-foreground: #1c1b1a;
-  --secondary: #e0a07f;
-  --secondary-foreground: #1c1b1a;
-  --muted: #2c2a28;
-  --muted-foreground: #b9b4ab;
-  --accent: #2c2a28;
-  --accent-foreground: #ebe8e2;
+  --background: #0f0e0e;
+  --foreground: #ffffff;
+  --card: #0f0e0e;
+  --card-foreground: #ffffff;
+  --popover: #0f0e0e;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #0f0e0e;
+  --secondary: #c8c8c5;
+  --secondary-foreground: #0f0e0e;
+  --muted: #262525;
+  --muted-foreground: #c8c8c5;
+  --accent: #262525;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.70 0.20 15);
-  --border: #3d3a36;
-  --input: #2c2a28;
-  --ring: #6fd3cb;
+  --border: #3b3939;
+  --input: #262525;
+  --ring: #ffffff;
   --chart-1: oklch(0.70 0.15 180);
   --chart-2: oklch(0.75 0.15 30);
   --chart-3: oklch(0.65 0.15 300);
@@ -49,6 +54,9 @@
 }
 
 @theme inline {
+  --font-block: "League Gothic", "Arial Narrow", Impact, sans-serif;
+  --color-red: var(--red);
+  --color-silver: var(--silver);
   --font-sans: "Familjen Grotesk", Verdana, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -102,26 +110,111 @@
   margin-inline: auto;
 }
 
-@utility page-title {
-  font-size: clamp(33px, 5.2vw, 58px);
-  line-height: 1.08;
-  font-weight: 500;
-  letter-spacing: -0.022em;
-  text-wrap: balance;
+@utility section-title {
+  font-family: var(--font-block);
+  font-size: clamp(56px, 7vw, 88px);
+  font-weight: 400;
+  line-height: 0.92;
+  text-transform: uppercase;
 }
 
-@utility section-title {
-  font-size: 27px;
-  line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+/* White sections: everything inside picks up dark text */
+@utility paper {
+  --background: #ffffff;
+  --foreground: #0f0e0e;
+  --primary: #0f0e0e;
+  --primary-foreground: #ffffff;
+  --muted: #ececea;
+  --muted-foreground: #55534f;
+  --border: #d3d3cf;
+  --ring: #0f0e0e;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Block capitals, for titles only */
+@utility block-type {
+  font-family: var(--font-block);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+/* Horizontal red stripes: a rule or an underline, one set per section at most */
+@utility stripes {
+  height: 25px;
+  background: repeating-linear-gradient(var(--red) 0 4px, transparent 4px 7px);
+}
+
+/* Vertical red lines: only ever behind a photo (see LinedPhoto) */
+@utility photo-lines {
+  background: repeating-linear-gradient(90deg, var(--red) 0 3px, transparent 3px 13px);
 }
 
 @utility text-link {
-  color: var(--primary);
+  color: inherit;
   text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
   &:hover {
-    color: var(--foreground);
+    text-decoration-thickness: 4px;
+  }
+}
+
+/* Project cards: windows on a 90s desktop. The one in use has a red title bar. */
+@layer components {
+  .window {
+    --bevel: inset 2px 2px #fff, inset -2px -2px #77776f;
+    --sunken: inset 2px 2px #77776f, inset -2px -2px #fff;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 4px;
+    background: var(--silver);
+    color: #0f0e0e;
+    box-shadow: var(--bevel);
+  }
+  .window:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  .window-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 5px;
+    background: #a3a39d;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .window-bar-lines {
+    flex: 1;
+    height: 18px;
+    margin-left: 4px;
+    background: repeating-linear-gradient(currentColor 0 2px, transparent 2px 4px);
+    opacity: 0.55;
+  }
+  .window-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    background: var(--silver);
+    color: #0f0e0e;
+    box-shadow: var(--bevel);
+  }
+  .window-screen,
+  .window-status {
+    box-shadow: var(--sunken);
+  }
+  .desktop:not(:has(.window:hover, .window:focus-visible)) li:first-child .window-bar,
+  .window:hover .window-bar,
+  .window:focus-visible .window-bar {
+    background: var(--red);
+    color: #fff;
   }
 }

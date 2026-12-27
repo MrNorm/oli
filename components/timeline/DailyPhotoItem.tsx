@@ -1,4 +1,5 @@
-import { Polaroid } from '@/components/retro';
+import { BlockTitle } from '@/components/BlockTitle';
+import { LinedPhoto } from '@/components/LinedPhoto';
 import { TimelineItem } from './TimelineItem';
 
 interface DailyPhotoItemProps {
@@ -7,20 +8,25 @@ interface DailyPhotoItemProps {
   photo: {
     url?: string | null;
     alt: string;
+    width?: number | null;
+    height?: number | null;
   };
   caption?: string | null;
   location?: string | null;
 }
 
-/** A photo with its story: the polaroid and its words, kept together. */
+/** A photo with its story: the picture beside its words. */
 export function DailyPhotoItem({ title, date, photo, caption, location }: DailyPhotoItemProps) {
   return (
     <TimelineItem type="Photo" date={date}>
-      <div className="flex flex-col gap-x-10 gap-y-7 pt-2 sm:flex-row sm:items-center">
-        <Polaroid image={photo.url || ''} alt={photo.alt} rotate={-1.6} className="w-[270px] flex-none self-center" />
-        <div className="space-y-2">
-          <h3 className="text-xl font-semibold leading-snug">{title}</h3>
-          {caption && <p className="text-muted-foreground">{caption}</p>}
+      <div className="grid gap-x-12 gap-y-7 pt-2 md:grid-cols-2 md:items-center">
+        <LinedPhoto photo={photo} />
+        <div className="space-y-4">
+          <h3 className="block-type text-[clamp(52px,6vw,76px)]">
+            <BlockTitle>{title}</BlockTitle>
+          </h3>
+          <div className="stripes" />
+          {caption && <p>{caption}</p>}
           {location && <p className="text-[15px] text-muted-foreground">{location}</p>}
         </div>
       </div>

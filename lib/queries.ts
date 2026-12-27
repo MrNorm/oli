@@ -45,6 +45,8 @@ export const GET_HOMEPAGE_DATA = gql`
           id
           url
           alt
+          width
+          height
         }
         photoType
         caption
@@ -68,6 +70,8 @@ export const GET_HOMEPAGE_DATA = gql`
         id
         url
         alt
+        width
+        height
       }
       title
       content

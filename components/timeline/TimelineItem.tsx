@@ -12,7 +12,7 @@ interface TimelineItemProps {
 /** One post in the feed: its type and date, then whatever that type looks like. */
 export function TimelineItem({ type, date, tags, children }: TimelineItemProps) {
   return (
-    <article className="grid gap-x-10 gap-y-3 border-t border-border py-9 md:grid-cols-[170px_minmax(0,1fr)]">
+    <article className="grid gap-x-10 gap-y-3 border-t border-border py-10 md:grid-cols-[170px_minmax(0,1fr)]">
       <div className="flex flex-wrap gap-x-3 text-muted-foreground md:block">
         <p className="font-semibold text-foreground">{type}</p>
         <time dateTime={date}>{formatDate(date)}</time>

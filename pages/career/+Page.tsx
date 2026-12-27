@@ -1,23 +1,27 @@
-// Newest first
+import { PageHeading } from "@/components/PageHeading";
+
+// Newest first. `label` is the large text beside each job.
 const JOBS = [
   {
+    label: "2026",
     when: "Since September 2026",
     title: "Head of AI Strategy and Enablement, Evolution Funding",
     href: "https://www.evolutionfunding.com",
     description: "Innovation wants to go faster. Governance and security would like a word first. I love the challenge of balancing the two.",
   },
   {
-    when: "Before that",
+    label: "Before that",
     title: "Head of Engineering, Evolution Funding",
     href: "https://www.evolutionfunding.com",
     description: "Automotive finance, in Chesterfield. Helped guide a major technology transformation.",
   },
   {
-    when: "Earlier",
+    label: "Earlier",
     title: "Agency years",
     description: "Much of my early career.",
   },
   {
+    label: "2009",
     when: "March 2009",
     title: "Started in software development",
   },
@@ -43,54 +47,68 @@ const PRINCIPLES = [
 ];
 
 export default function CareerPage() {
+  const [current, ...earlier] = JOBS;
+
   return (
     <>
-      <section className="page-width space-y-6 pt-10 pb-12 sm:pt-20">
-        <h1 className="page-title max-w-[17em]">
-          From writing code, to leading the people who write it, to AI.
-        </h1>
-        <p className="max-w-[35em] text-lg text-muted-foreground sm:text-xl">
-          I&apos;ve worked in software since 2009, first as an engineer and then leading engineering
-          teams.
-        </p>
-      </section>
+      <PageHeading>Career</PageHeading>
+      <p className="page-width pb-14 text-xl md:pb-20">
+        <span className="block max-w-[33em]">
+          I&apos;ve worked in software since 2009. I started out writing code, went on to lead the people who write it, and
+          now lead AI strategy.
+        </span>
+      </p>
 
-      <section className="page-width" aria-label="Work history">
-        {JOBS.map((job) => (
-          <div key={job.title} className="grid gap-x-10 gap-y-1 border-t border-border py-6 md:grid-cols-[200px_minmax(0,1fr)]">
-            <p className="text-muted-foreground">{job.when}</p>
-            <div className="space-y-1">
-              <h2 className="text-xl font-semibold leading-snug">
-                {job.href ? (
-                  <a href={job.href} target="_blank" rel="noopener noreferrer" className="text-link">{job.title}</a>
-                ) : (
-                  job.title
-                )}
-              </h2>
-              {job.description && <p className="max-w-[38em] text-muted-foreground">{job.description}</p>}
-            </div>
+      <section aria-label="Work history" className="page-width pb-16 md:pb-24">
+        <div className="grid gap-x-14 gap-y-7 pb-14 md:grid-cols-[auto_minmax(0,1fr)] md:items-end">
+          <p className="block-type text-[clamp(120px,22vw,270px)] leading-[0.76]">{current.label}</p>
+          <JobDetails {...current} />
+        </div>
+        {earlier.map((job) => (
+          <div key={job.title} className="grid gap-x-10 gap-y-3 border-t border-border py-8 md:grid-cols-[250px_minmax(0,1fr)]">
+            <p className="block-type text-[56px]">{job.label}</p>
+            <JobDetails {...job} />
           </div>
         ))}
+        <div className="stripes mt-6" />
       </section>
 
-      <section className="page-width py-14 md:py-20">
-        <h2 className="section-title">How I lead</h2>
-        <p className="mt-4 max-w-[38em]">
-          I&apos;ve grown teams from 5 to 50+ without losing culture or quality. I mentor people moving
-          into leadership, and I translate between technical and business contexts.
-        </p>
-        <div className="mt-10 grid gap-x-14 gap-y-9 md:grid-cols-2">
-          {PRINCIPLES.map(({ title, text }) => (
-            <div key={title} className="space-y-1.5">
-              <h3 className="text-xl font-semibold leading-snug">{title}</h3>
-              <p className="text-muted-foreground">{text}</p>
-            </div>
-          ))}
+      <section className="paper">
+        <div className="page-width py-14 md:py-20">
+          <h2 className="section-title">How I lead</h2>
+          <p className="mt-4 max-w-[38em]">
+            I&apos;ve grown teams from 5 to 50+ without losing culture or quality. I mentor people moving
+            into leadership, and I translate between technical and business contexts.
+          </p>
+          <div className="mt-10 grid gap-x-14 gap-y-9 md:grid-cols-2">
+            {PRINCIPLES.map(({ title, text }) => (
+              <div key={title} className="space-y-1.5">
+                <h3 className="text-xl font-semibold leading-snug">{title}</h3>
+                <p className="text-muted-foreground">{text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-14">
+            Want to talk? <a href="https://www.linkedin.com/in/olivernortham/" target="_blank" rel="noopener noreferrer" className="text-link">Find me on LinkedIn</a>.
+          </p>
         </div>
-        <p className="mt-14">
-          Want to talk? <a href="https://www.linkedin.com/in/olivernortham/" target="_blank" rel="noopener noreferrer" className="text-link">Find me on LinkedIn</a>.
-        </p>
       </section>
     </>
+  );
+}
+
+function JobDetails({ when, title, href, description }: Partial<(typeof JOBS)[number]>) {
+  return (
+    <div className="space-y-1.5">
+      {when && <p className="text-muted-foreground">{when}</p>}
+      <h2 className="text-[clamp(22px,2.6vw,28px)] leading-tight font-semibold">
+        {href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer" className="text-link">{title}</a>
+        ) : (
+          title
+        )}
+      </h2>
+      {description && <p className="max-w-[36em]">{description}</p>}
+    </div>
   );
 }

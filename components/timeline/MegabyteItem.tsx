@@ -1,3 +1,4 @@
+import { BlockTitle } from '@/components/BlockTitle';
 import { OptimizedImage } from '@/components/OptimizedImage';
 import { TimelineItem } from './TimelineItem';
 
@@ -29,8 +30,10 @@ export function MegabyteItem({ slug, title, date, excerpt, featuredImage, tags }
           className="mb-5 max-h-96 w-full object-cover"
         />
       )}
-      <h3 className="text-[clamp(30px,4vw,44px)] font-medium leading-[1.1] tracking-[-0.02em]">
-        <a href={url} className="hover:text-primary">{title}</a>
+      <h3 className="block-type text-[clamp(52px,6vw,76px)]">
+        <a href={url} className="hover:underline">
+          <BlockTitle>{title}</BlockTitle>
+        </a>
       </h3>
       {excerpt && <p className="mt-3 max-w-[38em] text-muted-foreground">{excerpt}</p>}
       <a href={url} className="text-link mt-3 inline-block">Read the full Megabyte</a>
