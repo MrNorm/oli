@@ -1,16 +1,16 @@
-import { Polaroid, VHSTapeSpine } from "@/components/retro";
+import { CrtLogo } from "@/components/CrtLogo";
+import { LinedPhoto } from "@/components/LinedPhoto";
+import { ProjectWindow } from "@/components/ProjectWindow";
 import { MegabyteItem, ByteItem, DailyPhotoItem } from "@/components/timeline";
 import { useData } from "vike-react/useData";
 import type { Data } from "./+data";
 import { renderLexicalContent } from "@/lib/lexical-renderer";
-
-// Marker colours for the tape labels, dark enough to read on the cream paper
-const LABEL_COLORS = ["#0c7f78", "#b8431f", "#6a3fa0", "#a82a56"];
+import { isFinishedProject } from "@/lib/projects";
 
 export default function Page() {
   const { homepage } = useData<Data>();
 
-  const projects = homepage?.projects?.docs || [];
+  const projects = (homepage?.projects?.docs || []).filter(({ slug }) => isFinishedProject(slug));
   const aboutMe = homepage?.aboutMe;
 
   // One feed of all three post types, newest first
@@ -32,51 +32,51 @@ export default function Page() {
 
   return (
     <>
-      {/* The About text from the CMS introduces Oli further down, so don't repeat it here */}
-      <section className="page-width pt-10 pb-12 sm:pt-20 sm:pb-14">
-        <h1 className="page-title max-w-[17em]">
-          I went from writing software to leading engineering teams. Now I lead AI strategy and enablement at Evolution Funding.
-        </h1>
+      <section className="page-width grid items-center gap-x-10 gap-y-7 pt-1 pb-14 md:min-h-[min(700px,calc(100svh-84px))] md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:pb-20">
+        <CrtLogo className="w-[min(120px,32vw)] md:order-last md:w-full md:max-w-[min(400px,57svh)] md:justify-self-end" />
+        <div>
+          <h1 className="block-type max-w-[5.6em] text-[clamp(54px,min(8.2vw,15svh),110px)]">
+            I help companies use AI without losing sleep over&nbsp;it.
+          </h1>
+          <p className="mt-5 max-w-[27em] text-lg">
+            I&apos;m Oli, Head of AI Strategy and Enablement at Evolution Funding. My evenings go on hardware that was
+            never meant to do what I ask of it.
+          </p>
+        </div>
       </section>
 
       {projects.length > 0 && (
-        <section aria-label="Projects" className="bg-[#121110] pt-11 shadow-[inset_0_24px_30px_-20px_#000]">
-          <ul className="page-width space-y-[3px]">
+        <section aria-labelledby="projects" className="page-width pt-6 pb-20">
+          <h2 id="projects" className="section-title mb-8 scroll-mt-6">Projects</h2>
+          <ul className="desktop grid gap-6 lg:grid-cols-3">
             {projects.map((project, index) => (
               <li key={project.id}>
-                <a href={`/projects/${project.slug}`} className="block hover:brightness-110">
-                  <VHSTapeSpine
-                    mainText={project.projectName}
-                    mainTextColor={LABEL_COLORS[index % LABEL_COLORS.length]}
-                    subtitleText={project.caption}
-                  />
-                </a>
+                <ProjectWindow slug={project.slug} name={project.projectName} caption={project.caption} index={index} />
               </li>
             ))}
           </ul>
-          {/* The shelf */}
-          <div className="h-[26px] bg-[linear-gradient(#8a6243,#6d4a31_30%,#4c3322)]" />
         </section>
       )}
 
       {latest.length > 0 && (
-        <section className="page-width py-16 md:py-24">
-          <h2 className="section-title mb-6">Latest</h2>
-          {latest.map((item) => item.element)}
-          <a href="/activity" className="text-link">See all activity</a>
+        <section className="paper diagonal-top">
+          <div className="page-width pt-[calc(6vw+48px)] pb-14 md:pb-20">
+            <h2 className="section-title">Latest</h2>
+            <div className="stripes mt-5 mb-4" />
+            <div className="*:first:border-t-0">{latest.map((item) => item.element)}</div>
+            <a href="/activity" className="text-link">See all activity</a>
+          </div>
         </section>
       )}
 
       {aboutMe?.content && (
-        <section className="page-width grid items-center gap-x-16 gap-y-10 pb-16 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:pb-24">
+        <section className="page-width grid items-center gap-x-16 gap-y-10 py-16 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:py-24">
           <div>
-            <h2 className="section-title mb-5">{aboutMe.title}</h2>
+            <h2 className="section-title mb-7">{aboutMe.title}</h2>
             {renderLexicalContent(aboutMe.content)}
             <a href="/career" className="text-link">See my career</a>
           </div>
-          {aboutMe.photo?.url && (
-            <Polaroid image={aboutMe.photo.url} alt={aboutMe.photo.alt} caption="Oli" rotate={1.8} className="w-[270px] justify-self-center" />
-          )}
+          {aboutMe.photo?.url && <LinedPhoto photo={aboutMe.photo} className="max-w-[420px]" />}
         </section>
       )}
     </>

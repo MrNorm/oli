@@ -71,14 +71,14 @@ export function renderLexicalContent(content: any): React.ReactNode {
         
         if (tag === 'h1') {
           return (
-            <HeadingComponent key={index} id={headingId} className="text-4xl font-bold mt-12 mb-6 first:mt-0 tracking-tight">
+            <HeadingComponent key={index} id={headingId} className="block-type text-6xl mt-14 mb-5 first:mt-0">
               {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
               {node.children?.map((child: any, i: number) => renderNode(child, i))}
             </HeadingComponent>
           );
         } else if (tag === 'h2') {
           return (
-            <HeadingComponent key={index} id={headingId} className="text-3xl font-medium mt-12 mb-4 tracking-tight">
+            <HeadingComponent key={index} id={headingId} className="block-type text-5xl mt-14 mb-4">
               {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
               {node.children?.map((child: any, i: number) => renderNode(child, i))}
             </HeadingComponent>
@@ -144,7 +144,7 @@ export function renderLexicalContent(content: any): React.ReactNode {
           <a 
             key={index}
             href={node.url || node.fields?.url}
-            className="text-primary hover:text-primary/80 underline transition-colors"
+            className="text-link"
             target={node.newTab || node.fields?.newTab ? '_blank' : undefined}
             rel={node.newTab || node.fields?.newTab ? 'noopener noreferrer' : undefined}
           >
@@ -172,7 +172,7 @@ export function renderLexicalContent(content: any): React.ReactNode {
             height={media.height ?? undefined}
             responsive="medium"
             sizes="(min-width: 1024px) 800px, 100vw"
-            className="my-8 mx-auto max-w-full h-auto rounded-lg"
+            className="my-8 mx-auto max-w-full h-auto"
           />
         );
       }

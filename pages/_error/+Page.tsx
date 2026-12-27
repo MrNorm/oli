@@ -1,17 +1,20 @@
+import { PageHeading } from "@/components/PageHeading";
 import { usePageContext } from "vike-react/usePageContext";
 
 export default function Page() {
   const { is404 } = usePageContext();
 
   return (
-    <section className="page-width space-y-6 pt-10 pb-24 sm:pt-20">
-      <h1 className="page-title">{is404 ? "Page not found" : "Something went wrong"}</h1>
-      <p className="max-w-[35em] text-lg text-muted-foreground sm:text-xl">
-        {is404
-          ? "The page you're looking for doesn't exist or has moved."
-          : "An unexpected error occurred. Please try again later."}
-      </p>
-      <a href="/" className="text-link">Back to the homepage</a>
-    </section>
+    <>
+      <PageHeading>{is404 ? "Page not found" : "Something went wrong"}</PageHeading>
+      <section className="page-width space-y-6 pb-24">
+        <p className="max-w-[35em] text-lg sm:text-xl">
+          {is404
+            ? "The page you're looking for doesn't exist or has moved."
+            : "An unexpected error occurred. Please try again later."}
+        </p>
+        <a href="/" className="text-link">Back to the homepage</a>
+      </section>
+    </>
   );
 }

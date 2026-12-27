@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useData } from 'vike-react/useData';
 import type { Data, MegabyteDoc, ByteDoc, DailyPhotoDoc } from './+data';
+import { PageHeading } from '@/components/PageHeading';
 import { MegabyteItem, ByteItem, DailyPhotoItem } from '@/components/timeline';
 
 type TimelineItem = 
@@ -14,6 +15,9 @@ const TYPE_FILTERS = [
   { value: 'byte', label: 'Bytes' },
   { value: 'photo', label: 'Photos' },
 ] as const;
+
+const countOf = (items: unknown[] | null | undefined, name: string) =>
+  `${items?.length ?? 0} ${name}${items?.length === 1 ? '' : 's'}`;
 
 export default function ActivityPage() {
   const { megabytes, bytes, dailyPhotos, selectedYear: initialYear } = useData<Data>();
@@ -126,37 +130,40 @@ export default function ActivityPage() {
       }));
   }, [filteredItems]);
 
-  const filterClass = (selected: boolean) =>
-    `min-h-11 px-3 rounded-[3px] border transition-colors ${
-      selected
-        ? 'bg-foreground text-background border-foreground'
-        : 'text-muted-foreground border-border hover:text-foreground hover:border-foreground'
-    }`;
-
   return (
-    <div className="page-width pt-10 pb-24 sm:pt-20">
-      <h1 className="page-title">Activity</h1>
+    <>
+      <PageHeading
+        smallPrint={
+          <>
+            {allItems.length} posts
+            <br />
+            {countOf(megabytes, 'megabyte')}, {countOf(bytes, 'byte')}, {countOf(dailyPhotos, 'photo')}
+          </>
+        }
+      >
+        Activity
+      </PageHeading>
 
-      <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
-        <div role="group" aria-label="Filter by type" className="flex flex-wrap gap-2">
+      <div className="page-width flex flex-wrap gap-x-10 gap-y-2 pb-12">
+        <div role="group" aria-label="Filter by type" className="-ml-3 flex flex-wrap">
           {TYPE_FILTERS.map(({ value, label }) => (
             <button
               key={value}
               onClick={() => setSelectedType(value)}
               aria-pressed={selectedType === value}
-              className={filterClass(selectedType === value)}
+              className="menu-block"
             >
               {label}
             </button>
           ))}
         </div>
-        <div role="group" aria-label="Filter by year" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter by year" className="-ml-3 flex flex-wrap">
           {(['all', ...availableYears] as const).map((year) => (
             <button
               key={year}
               onClick={() => handleYearChange(year)}
               aria-pressed={selectedYear === year}
-              className={filterClass(selectedYear === year)}
+              className="menu-block"
             >
               {year === 'all' ? 'All years' : year}
             </button>
@@ -164,22 +171,26 @@ export default function ActivityPage() {
         </div>
       </div>
 
-      {itemsByMonth.map((monthGroup) => (
-        <section key={monthGroup.key} className="mt-14">
-          <h2 className="section-title mb-6">{monthGroup.label}</h2>
-          {monthGroup.items.map((item) => {
-            if (item.type === 'megabyte') return <MegabyteItem key={item.id} {...item.data} />;
-            if (item.type === 'byte') return <ByteItem key={item.id} {...item.data} />;
-            return item.data.photo ? (
-              <DailyPhotoItem key={item.id} {...item.data} photo={item.data.photo} />
-            ) : null;
-          })}
-        </section>
-      ))}
+      <div className="paper">
+        <div className="page-width pt-14 pb-24">
+          {itemsByMonth.map((monthGroup) => (
+            <section key={monthGroup.key} className="mt-16 first:mt-0">
+              <h2 className="mb-6 text-xl font-semibold">{monthGroup.label}</h2>
+              {monthGroup.items.map((item) => {
+                if (item.type === 'megabyte') return <MegabyteItem key={item.id} {...item.data} />;
+                if (item.type === 'byte') return <ByteItem key={item.id} {...item.data} />;
+                return item.data.photo ? (
+                  <DailyPhotoItem key={item.id} {...item.data} photo={item.data.photo} />
+                ) : null;
+              })}
+            </section>
+          ))}
 
-      {filteredItems.length === 0 && (
-        <p className="mt-14 text-lg text-muted-foreground">Nothing here yet for that choice.</p>
-      )}
-    </div>
+          {filteredItems.length === 0 && (
+            <p className="text-lg">Nothing here yet for that choice.</p>
+          )}
+        </div>
+      </div>
+    </>
   );
 }
