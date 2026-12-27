@@ -11,8 +11,8 @@ const NORTHAM =
 export function NameLockup({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 440 286" role="img" aria-label="Oliver Northam" className={cn("overflow-visible", className)}>
-      <path d={OLIVER} fill="currentColor" />
-      {/* The outline matches the page, which cuts the script out of the letters behind it */}
+      {/* The outlines match the page, which cuts each layer out of whatever is behind it */}
+      <path d={OLIVER} fill="currentColor" stroke="var(--background)" strokeWidth="13" paintOrder="stroke" />
       <path
         d={NORTHAM}
         transform="translate(220 226) rotate(-8)"

@@ -51,7 +51,7 @@ export default function CareerPage() {
 
   return (
     <>
-      <PageHeading>Career</PageHeading>
+      <PageHeading stripes={false}>Career</PageHeading>
       <p className="page-width pb-14 text-xl md:pb-20">
         <span className="block max-w-[33em]">
           I&apos;ve worked in software since 2009. I started out writing code, went on to lead the people who write it, and
@@ -60,17 +60,22 @@ export default function CareerPage() {
       </p>
 
       <section aria-label="Work history" className="page-width pb-16 md:pb-24">
-        <div className="grid gap-x-14 gap-y-7 pb-14 md:grid-cols-[auto_minmax(0,1fr)] md:items-end">
-          <p className="block-type text-[clamp(120px,22vw,270px)] leading-[0.76]">{current.label}</p>
-          <JobDetails {...current} />
+        <div className="grid gap-x-14 gap-y-7 pb-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-end">
+          {/* The stripes crop the foot of the year */}
+          <p className="block-type -mb-7 h-[0.68em] overflow-hidden text-[clamp(150px,25vw,310px)] leading-[0.82] md:mb-0">
+            {current.label}
+          </p>
+          <div className="order-last md:order-none md:pb-6">
+            <JobDetails {...current} />
+          </div>
+          <div className="stripes md:col-span-2 md:-mt-7" />
         </div>
         {earlier.map((job) => (
-          <div key={job.title} className="grid gap-x-10 gap-y-3 border-t border-border py-8 md:grid-cols-[250px_minmax(0,1fr)]">
+          <div key={job.title} className="grid gap-x-10 gap-y-3 border-b border-border py-8 md:grid-cols-[250px_minmax(0,1fr)]">
             <p className="block-type text-[56px]">{job.label}</p>
             <JobDetails {...job} />
           </div>
         ))}
-        <div className="stripes mt-6" />
       </section>
 
       <section className="paper">

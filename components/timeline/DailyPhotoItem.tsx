@@ -25,7 +25,6 @@ export function DailyPhotoItem({ title, date, photo, caption, location }: DailyP
           <h3 className="block-type text-[clamp(52px,6vw,76px)]">
             <BlockTitle>{title}</BlockTitle>
           </h3>
-          <div className="stripes" />
           {caption && <p>{caption}</p>}
           {location && <p className="text-[15px] text-muted-foreground">{location}</p>}
         </div>

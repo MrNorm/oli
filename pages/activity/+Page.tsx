@@ -16,6 +16,9 @@ const TYPE_FILTERS = [
   { value: 'photo', label: 'Photos' },
 ] as const;
 
+const countOf = (items: unknown[] | null | undefined, name: string) =>
+  `${items?.length ?? 0} ${name}${items?.length === 1 ? '' : 's'}`;
+
 export default function ActivityPage() {
   const { megabytes, bytes, dailyPhotos, selectedYear: initialYear } = useData<Data>();
   const [selectedYear, setSelectedYear] = useState<number | 'all'>(initialYear || 'all');
@@ -127,14 +130,19 @@ export default function ActivityPage() {
       }));
   }, [filteredItems]);
 
-  const filterClass = (selected: boolean) =>
-    `min-h-11 px-3 text-lg font-semibold hover:bg-foreground hover:text-background ${
-      selected ? 'bg-foreground text-background' : ''
-    }`;
-
   return (
     <>
-      <PageHeading>Activity</PageHeading>
+      <PageHeading
+        smallPrint={
+          <>
+            {allItems.length} posts
+            <br />
+            {countOf(megabytes, 'megabyte')}, {countOf(bytes, 'byte')}, {countOf(dailyPhotos, 'photo')}
+          </>
+        }
+      >
+        Activity
+      </PageHeading>
 
       <div className="page-width flex flex-wrap gap-x-10 gap-y-2 pb-12">
         <div role="group" aria-label="Filter by type" className="-ml-3 flex flex-wrap">
@@ -143,7 +151,7 @@ export default function ActivityPage() {
               key={value}
               onClick={() => setSelectedType(value)}
               aria-pressed={selectedType === value}
-              className={filterClass(selectedType === value)}
+              className="menu-block"
             >
               {label}
             </button>
@@ -155,7 +163,7 @@ export default function ActivityPage() {
               key={year}
               onClick={() => handleYearChange(year)}
               aria-pressed={selectedYear === year}
-              className={filterClass(selectedYear === year)}
+              className="menu-block"
             >
               {year === 'all' ? 'All years' : year}
             </button>
@@ -167,7 +175,7 @@ export default function ActivityPage() {
         <div className="page-width pt-14 pb-24">
           {itemsByMonth.map((monthGroup) => (
             <section key={monthGroup.key} className="mt-16 first:mt-0">
-              <h2 className="section-title mb-6">{monthGroup.label}</h2>
+              <h2 className="mb-6 text-xl font-semibold">{monthGroup.label}</h2>
               {monthGroup.items.map((item) => {
                 if (item.type === 'megabyte') return <MegabyteItem key={item.id} {...item.data} />;
                 if (item.type === 'byte') return <ByteItem key={item.id} {...item.data} />;

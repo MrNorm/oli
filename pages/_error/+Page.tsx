@@ -6,7 +6,7 @@ export default function Page() {
 
   return (
     <>
-      <PageHeading long>{is404 ? "Page not found" : "Something went wrong"}</PageHeading>
+      <PageHeading>{is404 ? "Page not found" : "Something went wrong"}</PageHeading>
       <section className="page-width space-y-6 pb-24">
         <p className="max-w-[35em] text-lg sm:text-xl">
           {is404

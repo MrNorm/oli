@@ -9,7 +9,7 @@ export default function ProjectComingSoonPage() {
 
   return (
     <>
-      <PageHeading long>
+      <PageHeading>
         <BlockTitle>{project.projectName}</BlockTitle>
       </PageHeading>
 

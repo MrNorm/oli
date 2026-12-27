@@ -3,26 +3,21 @@ import { cn } from "@/lib/utils";
 
 interface PageHeadingProps {
   children: ReactNode;
-  /** For titles longer than one word */
-  long?: boolean;
-  as?: "h1" | "h2";
-  id?: string;
+  /** Small print beside the title, like the technical details on a tape sleeve */
+  smallPrint?: ReactNode;
+  /** The red stripes. Turn them off when the page uses them elsewhere: one set per page. */
+  stripes?: boolean;
 }
 
-/** A huge title in block capitals, underlined with the red stripes. */
-export function PageHeading({ children, long, as: Tag = "h1", id }: PageHeadingProps) {
+/** The page title in block capitals. */
+export function PageHeading({ children, smallPrint, stripes = true }: PageHeadingProps) {
   return (
-    <div className="page-width pt-10 pb-12 sm:pt-14">
-      <Tag
-        id={id}
-        className={cn(
-          "block-type scroll-mt-6 text-balance",
-          long ? "text-[clamp(60px,11.5vw,150px)]" : "text-[clamp(104px,25vw,310px)]"
-        )}
-      >
-        {children}
-      </Tag>
-      <div className="stripes mt-6" />
+    <div className={cn("page-width pt-6 sm:pt-10", stripes ? "pb-10" : "pb-6")}>
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <h1 className="block-type text-[clamp(64px,10vw,128px)] text-balance">{children}</h1>
+        {smallPrint && <div className="pb-1 text-[13px] leading-snug sm:text-right">{smallPrint}</div>}
+      </div>
+      {stripes && <div className="stripes mt-6" />}
     </div>
   );
 }

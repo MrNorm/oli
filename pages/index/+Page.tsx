@@ -1,17 +1,16 @@
-import { CrtLogo } from "@/components/CrtLogo";
+import { HeroMark } from "@/components/HeroMark";
 import { LinedPhoto } from "@/components/LinedPhoto";
-import { NameLockup } from "@/components/NameLockup";
-import { PageHeading } from "@/components/PageHeading";
 import { ProjectWindow } from "@/components/ProjectWindow";
 import { MegabyteItem, ByteItem, DailyPhotoItem } from "@/components/timeline";
 import { useData } from "vike-react/useData";
 import type { Data } from "./+data";
 import { renderLexicalContent } from "@/lib/lexical-renderer";
+import { isFinishedProject } from "@/lib/projects";
 
 export default function Page() {
   const { homepage } = useData<Data>();
 
-  const projects = homepage?.projects?.docs || [];
+  const projects = (homepage?.projects?.docs || []).filter(({ slug }) => isFinishedProject(slug));
   const aboutMe = homepage?.aboutMe;
 
   // One feed of all three post types, newest first
@@ -33,27 +32,23 @@ export default function Page() {
 
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div className="page-width relative flex flex-col pt-6 pb-14 md:min-h-[min(74vw,800px)] md:justify-between md:gap-14">
-          <NameLockup className="-ml-2 w-[200px] md:w-[240px]" />
-          {/* Beside the words on wide screens, where it runs off the edge of the page */}
-          <CrtLogo className="my-8 w-[230px] self-center md:absolute md:top-6 md:left-[62%] md:my-0 md:h-[calc(100%-80px)] md:w-auto" />
-          <div className="relative">
-            <h1 className="block-type text-[clamp(56px,9vw,120px)] md:max-w-[5.6em]">
-              I help a finance company use AI without losing sleep over it.
-            </h1>
-            <p className="mt-6 max-w-[30em] text-lg md:max-w-[27em]">
-              I&apos;m Oli, Head of AI Strategy and Enablement at Evolution Funding. My evenings go on hardware that was
-              never meant to do what I ask of it.
-            </p>
-          </div>
+      <section className="page-width grid items-center gap-x-10 gap-y-7 pt-1 pb-14 md:min-h-[min(700px,calc(100svh-84px))] md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:pb-20">
+        <HeroMark className="w-[min(210px,56vw)] md:order-last md:w-full md:max-w-[min(480px,68svh)] md:justify-self-end" />
+        <div>
+          <h1 className="block-type max-w-[5.6em] text-[clamp(54px,min(8.2vw,15svh),110px)]">
+            I help a finance company use AI without losing sleep over it.
+          </h1>
+          <p className="mt-5 max-w-[27em] text-lg">
+            I&apos;m Oli, Head of AI Strategy and Enablement at Evolution Funding. My evenings go on hardware that was
+            never meant to do what I ask of it.
+          </p>
         </div>
       </section>
 
       {projects.length > 0 && (
-        <section aria-labelledby="projects" className="pb-16">
-          <PageHeading as="h2" id="projects">Projects</PageHeading>
-          <ul className="desktop page-width grid gap-6 lg:grid-cols-3">
+        <section aria-labelledby="projects" className="page-width pt-6 pb-20">
+          <h2 id="projects" className="section-title mb-8 scroll-mt-6">Projects</h2>
+          <ul className="desktop grid gap-6 lg:grid-cols-3">
             {projects.map((project, index) => (
               <li key={project.id}>
                 <ProjectWindow slug={project.slug} name={project.projectName} caption={project.caption} index={index} />
@@ -64,10 +59,11 @@ export default function Page() {
       )}
 
       {latest.length > 0 && (
-        <section className="paper">
-          <div className="page-width py-14 md:py-20">
-            <h2 className="section-title mb-8">Latest</h2>
-            {latest.map((item) => item.element)}
+        <section className="paper diagonal-top">
+          <div className="page-width pt-[calc(6vw+48px)] pb-14 md:pb-20">
+            <h2 className="section-title">Latest</h2>
+            <div className="stripes mt-5 mb-4" />
+            <div className="*:first:border-t-0">{latest.map((item) => item.element)}</div>
             <a href="/activity" className="text-link">See all activity</a>
           </div>
         </section>

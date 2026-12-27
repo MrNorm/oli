@@ -112,7 +112,7 @@
 
 @utility section-title {
   font-family: var(--font-block);
-  font-size: clamp(56px, 7vw, 88px);
+  font-size: clamp(52px, 7vw, 88px);
   font-weight: 400;
   line-height: 0.92;
   text-transform: uppercase;
@@ -141,7 +141,41 @@
   text-transform: uppercase;
 }
 
-/* Horizontal red stripes: a rule or an underline, one set per section at most */
+/* A thick outline, set apart from the element so it shows on solid blocks too */
+@utility focus-ring {
+  &:focus-visible {
+    position: relative;
+    outline: 3px solid var(--foreground);
+    outline-offset: 3px;
+  }
+}
+
+/* Menu links and filters: a solid block marks the current one, like a VCR menu */
+@utility menu-block {
+  @apply focus-ring inline-flex min-h-11 items-center px-3 text-lg font-semibold;
+  &:hover,
+  &[aria-current],
+  &[aria-pressed="true"] {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  /* High-contrast modes drop backgrounds, so ask for the system's own selected colours */
+  @media (forced-colors: active) {
+    &[aria-current],
+    &[aria-pressed="true"] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}
+
+/* A slanted top edge. Allow 6vw of padding above the content. */
+@utility diagonal-top {
+  clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Horizontal red stripes: a rule or an underline, one set per page */
 @utility stripes {
   height: 25px;
   background: repeating-linear-gradient(var(--red) 0 4px, transparent 4px 7px);

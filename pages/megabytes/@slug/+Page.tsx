@@ -3,11 +3,16 @@ import type { Data } from './+data';
 import { BlockTitle } from '@/components/BlockTitle';
 import { PageHeading } from '@/components/PageHeading';
 import { OptimizedImage } from '@/components/OptimizedImage';
-import { renderLexicalContent, extractLexicalHeadings } from '@/lib/lexical-renderer';
+import { renderLexicalContent, extractLexicalHeadings, extractLexicalText } from '@/lib/lexical-renderer';
 import { formatDate } from '@/lib/utils';
 
 export default function MegabytePage() {
   const { megabyte } = useData<Data>();
+
+  // Real figures for the small print
+  const text = extractLexicalText(megabyte.content);
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const kilobytes = Math.max(1, Math.round(new TextEncoder().encode(text).length / 1024));
 
   // Extract table of contents from content
   const tableOfContents = extractLexicalHeadings(megabyte.content);
@@ -15,7 +20,7 @@ export default function MegabytePage() {
   return (
     <article>
       <header>
-        <PageHeading long>
+        <PageHeading smallPrint={<>{words.toLocaleString('en-GB')} words, {kilobytes} KB<br />Not quite a megabyte</>}>
           <BlockTitle>{megabyte.title}</BlockTitle>
         </PageHeading>
         <p className="page-width -mt-6 pb-10">
