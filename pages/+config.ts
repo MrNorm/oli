@@ -8,7 +8,7 @@ import vikeReact from 'vike-react/config'
 export default {
   // https://vike.dev/head-tags
   title: "Oliver Northam",
-  description: "Developer, designer, and builder of digital experiences. Explore my projects, writings, and creative experiments.",
+  description: "Oliver Northam builds teams, technology and slightly over-ambitious side projects.",
 
   extends: [vikePhoton, vikeReact],
 } satisfies Config;

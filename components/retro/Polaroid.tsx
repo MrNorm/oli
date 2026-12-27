@@ -25,7 +25,7 @@ export function Polaroid({
     <>
       <div
         className={cn(
-          "relative inline-block group cursor-pointer",
+          "relative inline-block group",
           className
         )}
         style={{ transform: rotationStyle }}
@@ -88,7 +88,7 @@ export function Polaroid({
               )}
               style={{
                 textShadow: "0.5px 0.5px 0px rgba(0,0,0,0.15)",
-                fontSize: "clamp(0.625rem, 2.5vw, 1rem)",
+                fontSize: "1rem",
                 fontWeight: 400,
                 lineHeight: 1,
               }}

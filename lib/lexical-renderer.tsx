@@ -78,7 +78,7 @@ export function renderLexicalContent(content: any): React.ReactNode {
           );
         } else if (tag === 'h2') {
           return (
-            <HeadingComponent key={index} id={headingId} className="text-3xl font-bold mt-12 mb-6 tracking-tight">
+            <HeadingComponent key={index} id={headingId} className="text-3xl font-medium mt-12 mb-4 tracking-tight">
               {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
               {node.children?.map((child: any, i: number) => renderNode(child, i))}
             </HeadingComponent>
@@ -132,7 +132,7 @@ export function renderLexicalContent(content: any): React.ReactNode {
         
       case 'quote':
         return (
-          <blockquote key={index} className="border-l-4 border-primary pl-6 my-8 italic text-xl text-muted-foreground">
+          <blockquote key={index} className="my-8 italic text-2xl leading-snug text-muted-foreground">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {node.children?.map((child: any, i: number) => renderNode(child, i))}
           </blockquote>
@@ -157,7 +157,7 @@ export function renderLexicalContent(content: any): React.ReactNode {
         return <br key={index} />;
 
       case 'horizontalrule':
-        return <hr key={index} className="my-12 border-t-2 border-border" />;
+        return <hr key={index} className="my-12 border-t border-border" />;
 
       case 'upload': {
         // The CMS replaces the media id with the media itself when it is public

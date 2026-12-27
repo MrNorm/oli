@@ -36,3 +36,13 @@ export function calculateYearsSince(startDate: string): number {
   const now = new Date();
   return Math.floor((now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24 * 365.25));
 }
+
+/** Format a CMS date like "27 February 2026". Uses UTC so the server and browser output match. */
+export function formatDate(date: string): string {
+  return new Date(date).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
