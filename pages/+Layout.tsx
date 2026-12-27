@@ -76,6 +76,9 @@ function Footer() {
       <a href="https://github.com/mrnorm" target="_blank" rel="noopener noreferrer" className="text-link inline-flex min-h-11 items-center">
         GitHub
       </a>
+      <a href="/megabytes/welcome#how-this-was-made" className="text-link inline-flex min-h-11 items-center">
+        How this site was made
+      </a>
       <p className="text-[15px] text-muted-foreground ml-auto">© {new Date().getFullYear()} Oliver Northam</p>
     </footer>
   );

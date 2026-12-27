@@ -1,5 +1,6 @@
 import { useData } from "vike-react/useData";
 import { BlockTitle } from "@/components/BlockTitle";
+import { HowItWasMade } from "@/components/HowItWasMade";
 import { PageHeading } from "@/components/PageHeading";
 import { renderLexicalContent } from "@/lib/lexical-renderer";
 import type { Data } from "./+data";
@@ -21,6 +22,8 @@ export default function ProjectComingSoonPage() {
           <a href="/" className="text-link">Back to the homepage</a>
         </div>
       </section>
+
+      <HowItWasMade path={`/projects/${project.slug}`} />
     </>
   );
 }
