@@ -3,7 +3,6 @@ import { MegabyteItem, ByteItem, DailyPhotoItem } from "@/components/timeline";
 import { useData } from "vike-react/useData";
 import type { Data } from "./+data";
 import { renderLexicalContent } from "@/lib/lexical-renderer";
-import { formatDate } from "@/lib/utils";
 
 // Marker colours for the tape labels, dark enough to read on the cream paper
 const LABEL_COLORS = ["#0c7f78", "#b8431f", "#6a3fa0", "#a82a56"];
@@ -12,9 +11,9 @@ export default function Page() {
   const { homepage } = useData<Data>();
 
   const projects = homepage?.projects?.docs || [];
-  const photos = (homepage?.todayPhoto?.docs || []).filter((item) => item.photo);
   const aboutMe = homepage?.aboutMe;
 
+  // One feed of all three post types, newest first
   const latest = [
     ...(homepage?.featuredMegabyte?.docs || []).map((item) => ({
       date: item.date,
@@ -24,31 +23,20 @@ export default function Page() {
       date: item.date,
       element: <ByteItem key={`byte-${item.id}`} {...item} />,
     })),
-    // The photos themselves are the polaroids beside the list
-    ...photos.map((item) => ({
-      date: item.date,
-      element: (
-        <DailyPhotoItem
-          key={`photo-${item.id}`}
-          title={item.title}
-          date={item.date}
-          caption={item.caption}
-          location={item.location}
-        />
-      ),
-    })),
+    ...(homepage?.todayPhoto?.docs || []).flatMap((item) =>
+      item.photo
+        ? [{ date: item.date, element: <DailyPhotoItem key={`photo-${item.id}`} {...item} photo={item.photo} /> }]
+        : []
+    ),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
     <>
-      <section className="page-width space-y-6 pt-10 pb-10 sm:pt-20">
+      {/* The About text from the CMS introduces Oli further down, so don't repeat it here */}
+      <section className="page-width pt-10 pb-12 sm:pt-20 sm:pb-14">
         <h1 className="page-title max-w-[17em]">
-          I build teams, technology and slightly <span className="whitespace-nowrap">over-ambitious</span> side projects.
+          I went from writing software to leading engineering teams. Now my work focuses on AI.
         </h1>
-        <p className="max-w-[35em] text-lg text-muted-foreground sm:text-xl">
-          I&apos;m Oli. I&apos;ve gone from writing software to leading engineering teams, and my work
-          now focuses on AI. <a href="/career" className="text-link">More about my work</a>
-        </p>
       </section>
 
       {projects.length > 0 && (
@@ -72,24 +60,10 @@ export default function Page() {
       )}
 
       {latest.length > 0 && (
-        <section className="page-width grid gap-x-16 gap-y-12 py-16 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:py-24">
-          <div>
-            <h2 className="section-title mb-6">Latest</h2>
-            {latest.map((item) => item.element)}
-            <a href="/activity" className="text-link">See all activity</a>
-          </div>
-          <div className="flex flex-col items-center gap-9 md:pt-14">
-            {photos.map((item, index) => (
-              <Polaroid
-                key={item.id}
-                image={item.photo!.url || ""}
-                alt={item.photo!.alt}
-                caption={formatDate(item.date)}
-                rotate={index % 2 ? -1.6 : 1.8}
-                className="w-[270px]"
-              />
-            ))}
-          </div>
+        <section className="page-width py-16 md:py-24">
+          <h2 className="section-title mb-6">Latest</h2>
+          {latest.map((item) => item.element)}
+          <a href="/activity" className="text-link">See all activity</a>
         </section>
       )}
 

@@ -11,10 +11,11 @@ interface ByteItemProps {
   tags?: string[] | null;
 }
 
+/** A quick thought: just the words, with no title. */
 export function ByteItem({ date, content, attachedMedia, tags }: ByteItemProps) {
   return (
-    <TimelineItem label="Byte" date={date} tags={tags}>
-      <p className="max-w-[38em]">{content}</p>
+    <TimelineItem type="Byte" date={date} tags={tags}>
+      <p className="max-w-[32em] text-xl leading-relaxed">{content}</p>
       {attachedMedia && (
         <OptimizedImage
           src={attachedMedia.url || ''}
@@ -22,7 +23,7 @@ export function ByteItem({ date, content, attachedMedia, tags }: ByteItemProps) 
           width={600}
           responsive="small"
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="my-4 max-h-80 w-full object-cover"
+          className="mt-5 max-h-80 w-full object-cover"
         />
       )}
     </TimelineItem>

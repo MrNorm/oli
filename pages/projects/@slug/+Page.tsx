@@ -8,12 +8,8 @@ export default function ProjectComingSoonPage() {
 
   return (
     <>
-      <section className="page-width space-y-6 pt-10 pb-10 sm:pt-20">
-        <h1 className="page-title">{project.projectName}</h1>
-        {project.caption && (
-          <p className="max-w-[35em] text-lg text-muted-foreground sm:text-xl">{project.caption}</p>
-        )}
-      </section>
+      {/* The tape shows the name, so this heading is for screen readers and search engines */}
+      <h1 className="sr-only">{project.projectName}</h1>
 
       <div aria-hidden="true" className="bg-[#121110] pt-11 shadow-[inset_0_24px_30px_-20px_#000]">
         <div className="page-width">
@@ -23,6 +19,7 @@ export default function ProjectComingSoonPage() {
       </div>
 
       <section className="page-width py-14">
+        {project.caption && <p className="mb-6 text-lg sm:text-xl">{project.caption}</p>}
         {project.projectOverview && renderLexicalContent(project.projectOverview)}
         <p className="mb-6 text-muted-foreground">The full write-up is coming soon.</p>
         <a href="/" className="text-link">Back to the homepage</a>
