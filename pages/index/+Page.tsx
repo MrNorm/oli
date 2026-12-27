@@ -36,7 +36,7 @@ export default function Page() {
         <CrtLogo className="w-[min(120px,32vw)] md:order-last md:w-full md:max-w-[min(400px,57svh)] md:justify-self-end" />
         <div>
           <h1 className="block-type max-w-[5.6em] text-[clamp(54px,min(8.2vw,15svh),110px)]">
-            I help a finance company use AI without losing sleep over it.
+            I help companies use AI without losing sleep over&nbsp;it.
           </h1>
           <p className="mt-5 max-w-[27em] text-lg">
             I&apos;m Oli, Head of AI Strategy and Enablement at Evolution Funding. My evenings go on hardware that was
