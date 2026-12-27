@@ -2,6 +2,7 @@ import { OptimizedImage } from '@/components/OptimizedImage';
 import { TimelineItem } from './TimelineItem';
 
 interface ByteItemProps {
+  id: number;
   date: string;
   content: string;
   attachedMedia?: {
@@ -12,9 +13,9 @@ interface ByteItemProps {
 }
 
 /** A quick thought: just the words, with no title. */
-export function ByteItem({ date, content, attachedMedia, tags }: ByteItemProps) {
+export function ByteItem({ id, date, content, attachedMedia, tags }: ByteItemProps) {
   return (
-    <TimelineItem type="Byte" date={date} tags={tags}>
+    <TimelineItem anchor={`byte-${id}`} type="Byte" date={date} tags={tags}>
       <p className="max-w-[32em] text-xl leading-relaxed">{content}</p>
       {attachedMedia && (
         <OptimizedImage
