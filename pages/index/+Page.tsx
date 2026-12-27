@@ -32,16 +32,19 @@ export default function Page() {
 
   return (
     <>
-      <section className="page-width grid items-center gap-x-10 gap-y-7 pt-1 pb-14 md:min-h-[min(700px,calc(100svh-84px))] md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:pb-20">
-        <CrtLogo className="w-[min(120px,32vw)] md:order-last md:w-full md:max-w-[min(400px,57svh)] md:justify-self-end" />
+      <section className="page-width grid items-center gap-x-8 gap-y-8 pt-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:pb-14 lg:min-h-[min(700px,calc(100svh-84px))] lg:gap-x-10 lg:pt-1 lg:pb-20">
         <div>
-          <h1 className="block-type max-w-[5.6em] text-[clamp(54px,min(8.2vw,15svh),110px)]">
+          <h1 className="block-type max-w-[5.6em] text-[length:calc((100vw-40px)*0.18)] sm:text-[clamp(50px,min(8.2vw,15svh),110px)]">
             I help companies use AI without losing sleep over&nbsp;it.
           </h1>
           <p className="mt-5 max-w-[27em] text-lg">
             I&apos;m Oli, Head of AI Strategy and Enablement at Evolution Funding. My evenings go on hardware that was
             never meant to do what I ask of it.
           </p>
+        </div>
+        {/* On phones the O rises from behind the white section, which crops its foot */}
+        <div className="max-sm:h-[calc((100vw-40px)*0.82)] max-sm:[clip-path:inset(-40px_-40px_0)] sm:w-full sm:max-w-[min(400px,57svh)] sm:justify-self-end">
+          <CrtLogo />
         </div>
       </section>
 
@@ -59,12 +62,12 @@ export default function Page() {
       )}
 
       {latest.length > 0 && (
-        <section className="paper diagonal-top">
+        <section className="paper diagonal-top relative max-sm:-mt-[6vw]">
           <div className="page-width pt-[calc(6vw+48px)] pb-14 md:pb-20">
             <h2 className="section-title">Latest</h2>
             <div className="stripes mt-5 mb-4" />
             <div className="*:first:border-t-0">{latest.map((item) => item.element)}</div>
-            <a href="/activity" className="text-link">See all activity</a>
+            <a href="/activity" className="text-link-lone">See all activity</a>
           </div>
         </section>
       )}
@@ -74,7 +77,7 @@ export default function Page() {
           <div>
             <h2 className="section-title mb-7">{aboutMe.title}</h2>
             {renderLexicalContent(aboutMe.content)}
-            <a href="/career" className="text-link">See my career</a>
+            <a href="/career" className="text-link-lone">See my career</a>
           </div>
           {aboutMe.photo?.url && <LinedPhoto photo={aboutMe.photo} className="max-w-[420px]" />}
         </section>

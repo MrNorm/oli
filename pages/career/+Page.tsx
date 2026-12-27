@@ -62,7 +62,7 @@ export default function CareerPage() {
       <section aria-label="Work history" className="page-width pb-16 md:pb-24">
         <div className="grid gap-x-14 gap-y-7 pb-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-end">
           {/* The stripes crop the foot of the year */}
-          <p className="block-type -mb-7 h-[0.68em] overflow-hidden text-[clamp(150px,25vw,310px)] leading-[0.82] md:mb-0">
+          <p className="block-type -mb-7 h-[0.68em] overflow-hidden text-[56vw] md:text-[clamp(150px,25vw,310px)] leading-[0.82] md:mb-0">
             {current.label}
           </p>
           <div className="order-last md:order-none md:pb-6">
