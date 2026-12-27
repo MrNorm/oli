@@ -76,6 +76,9 @@ function Footer() {
       <a href="https://github.com/mrnorm" target="_blank" rel="noopener noreferrer" className="text-link inline-flex min-h-11 items-center">
         GitHub
       </a>
+      <a href="/megabytes/welcome#how-this-was-made" className="text-link inline-flex min-h-11 items-center">
+        How this site was made
+      </a>
       <a href="/rss.xml" target="_blank" className="text-link inline-flex min-h-11 items-center">
         RSS
       </a>

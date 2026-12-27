@@ -1,6 +1,7 @@
 import { useData } from 'vike-react/useData';
 import type { Data } from './+data';
 import { BlockTitle } from '@/components/BlockTitle';
+import { HowItWasMade } from '@/components/HowItWasMade';
 import { PageHeading } from '@/components/PageHeading';
 import { OptimizedImage } from '@/components/OptimizedImage';
 import { renderLexicalContent, extractLexicalHeadings, extractLexicalText } from '@/lib/lexical-renderer';
@@ -69,6 +70,8 @@ export default function MegabytePage() {
           </div>
         </div>
       </div>
+
+      <HowItWasMade path={`/megabytes/${megabyte.slug}`} />
     </article>
   );
 }
