@@ -3,14 +3,13 @@ import "./tailwind.css";
 import { LogoMark } from "../components/LogoMark";
 import { Link } from "../components/Link";
 import { ApolloProvider } from "@apollo/client/react";
-import { usePageContext } from "vike-react/usePageContext";
 import { apolloClient } from "../lib/apollo-client";
 import { FINISHED_PROJECTS } from "../lib/projects";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <ApolloProvider client={apolloClient}>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col overflow-x-clip">
         <Header />
 
         <main className="flex-1 w-full">
@@ -40,18 +39,13 @@ const NAV_LINKS = [
 ];
 
 function Header() {
-  const { urlPathname } = usePageContext();
-
   return (
     <header className="page-width flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-5">
-      {/* The homepage opens with the full name, so the small one would repeat it */}
-      {urlPathname !== "/" && (
-        <a href="/" aria-label="Oliver Northam, home" className="focus-ring flex min-h-11 items-center gap-3">
-          <LogoMark className="w-[35px]" />
-          <span className="block-type text-[34px]">Oliver Northam</span>
-        </a>
-      )}
-      <nav aria-label="Main" className="-mx-3 flex flex-wrap md:ml-auto">
+      <a href="/" aria-label="Oliver Northam, home" className="focus-ring flex min-h-11 items-center gap-3">
+        <LogoMark className="w-[35px]" />
+        <span className="block-type text-[34px]">Oliver Northam</span>
+      </a>
+      <nav aria-label="Main" className="-mx-3 flex flex-wrap">
         {NAV_LINKS.map(({ href, label }) => (
           <Link key={href} href={href} className="menu-block">
             {label}

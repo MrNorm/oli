@@ -1,4 +1,4 @@
-import { HeroMark } from "@/components/HeroMark";
+import { CrtLogo } from "@/components/CrtLogo";
 import { LinedPhoto } from "@/components/LinedPhoto";
 import { ProjectWindow } from "@/components/ProjectWindow";
 import { MegabyteItem, ByteItem, DailyPhotoItem } from "@/components/timeline";
@@ -33,7 +33,7 @@ export default function Page() {
   return (
     <>
       <section className="page-width grid items-center gap-x-10 gap-y-7 pt-1 pb-14 md:min-h-[min(700px,calc(100svh-84px))] md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:pb-20">
-        <HeroMark className="w-[min(210px,56vw)] md:order-last md:w-full md:max-w-[min(480px,68svh)] md:justify-self-end" />
+        <CrtLogo className="w-[min(120px,32vw)] md:order-last md:w-full md:max-w-[min(400px,57svh)] md:justify-self-end" />
         <div>
           <h1 className="block-type max-w-[5.6em] text-[clamp(54px,min(8.2vw,15svh),110px)]">
             I help a finance company use AI without losing sleep over it.
