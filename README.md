@@ -68,7 +68,8 @@ Requires Wrangler authentication. See `wrangler.jsonc` for configuration.
 ## Project Structure
 
 - `/pages` - Vike pages with SSR support
-- `/components` - React components including custom retro-styled UI
+- `/components` - React components for the site's blocks and feed
+- `/server` - Server entry: link preview images, RSS feed and sitemap
 - `/lib` - Utilities, GraphQL client, and CMS helpers
 - `/assets` - Static assets
 

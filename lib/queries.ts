@@ -248,3 +248,53 @@ export const GET_PROJECT = gql`
     }
   }
 `;
+
+// RSS FEED - the newest posts of every type
+export const GET_FEED = gql`
+  query GetFeed($limit: Int) {
+    Megabytes(limit: $limit, sort: "-date") {
+      docs {
+        id
+        slug
+        title
+        date
+        excerpt
+      }
+    }
+    Bytes(limit: $limit, sort: "-date") {
+      docs {
+        id
+        date
+        content
+        attachedMedia {
+          url
+          alt
+        }
+      }
+    }
+    DailyPhotos(limit: $limit, sort: "-date") {
+      docs {
+        id
+        title
+        date
+        caption
+        photo {
+          url
+          alt
+        }
+      }
+    }
+  }
+`;
+
+// SITEMAP - every article (limit 0 returns all of them)
+export const GET_SITEMAP = gql`
+  query GetSitemap {
+    Megabytes(limit: 0, sort: "-date") {
+      docs {
+        slug
+        updatedAt
+      }
+    }
+  }
+`;

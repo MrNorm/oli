@@ -10,5 +10,7 @@ export default {
   title: "Oliver Northam",
   description: "Oliver Northam builds teams, technology and slightly over-ambitious side projects.",
 
+  photon: { server: "server/index.ts" },
+
   extends: [vikePhoton, vikeReact],
 } satisfies Config;

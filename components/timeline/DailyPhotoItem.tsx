@@ -3,6 +3,7 @@ import { LinedPhoto } from '@/components/LinedPhoto';
 import { TimelineItem } from './TimelineItem';
 
 interface DailyPhotoItemProps {
+  id: number;
   title: string;
   date: string;
   photo: {
@@ -16,9 +17,9 @@ interface DailyPhotoItemProps {
 }
 
 /** A photo with its story: the picture beside its words. */
-export function DailyPhotoItem({ title, date, photo, caption, location }: DailyPhotoItemProps) {
+export function DailyPhotoItem({ id, title, date, photo, caption, location }: DailyPhotoItemProps) {
   return (
-    <TimelineItem type="Photo" date={date}>
+    <TimelineItem anchor={`photo-${id}`} type="Photo" date={date}>
       <div className="grid gap-x-12 gap-y-7 pt-2 md:grid-cols-2 md:items-center">
         <LinedPhoto photo={photo} />
         <div className="space-y-4">
