@@ -8,7 +8,7 @@ export function Link({ href, children, className }: { href: string; children: st
   const combinedClassName = [activeClass, className].filter(Boolean).join(" ");
   
   return (
-    <a href={href} className={combinedClassName || undefined}>
+    <a href={href} className={combinedClassName || undefined} aria-current={isActive ? "page" : undefined}>
       {children}
     </a>
   );

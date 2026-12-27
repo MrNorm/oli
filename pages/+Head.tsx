@@ -19,7 +19,7 @@ export function Head() {
       <meta property="twitter:image" content={logoUrl} />
       
       {/* Additional Meta */}
-      <meta name="theme-color" content="#000000" />
+      <meta name="theme-color" content="#1c1b1a" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
     </>
   );

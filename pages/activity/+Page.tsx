@@ -1,17 +1,19 @@
 import { useState, useMemo } from 'react';
 import { useData } from 'vike-react/useData';
 import type { Data, MegabyteDoc, ByteDoc, DailyPhotoDoc } from './+data';
-import {
-  GeometricCircle,
-  GeometricSquare,
-} from '@/components/retro';
 import { MegabyteItem, ByteItem, DailyPhotoItem } from '@/components/timeline';
-import { FileText, MessageSquare, Camera } from 'lucide-react';
 
 type TimelineItem = 
   | { id: string; date: string; type: 'megabyte'; data: MegabyteDoc }
   | { id: string; date: string; type: 'byte'; data: ByteDoc }
   | { id: string; date: string; type: 'photo'; data: DailyPhotoDoc };
+
+const TYPE_FILTERS = [
+  { value: 'all', label: 'Everything' },
+  { value: 'megabyte', label: 'Megabytes' },
+  { value: 'byte', label: 'Bytes' },
+  { value: 'photo', label: 'Photos' },
+] as const;
 
 export default function ActivityPage() {
   const { megabytes, bytes, dailyPhotos, selectedYear: initialYear } = useData<Data>();
@@ -115,7 +117,8 @@ export default function ActivityPage() {
       .sort((a, b) => b.localeCompare(a))
       .map(key => ({
         key,
-        label: new Date(`${key}-01`).toLocaleDateString('en-US', { 
+        label: new Date(`${key}-01`).toLocaleDateString('en-GB', { 
+          timeZone: 'UTC',
           month: 'long', 
           year: 'numeric' 
         }),
@@ -123,206 +126,60 @@ export default function ActivityPage() {
       }));
   }, [filteredItems]);
 
+  const filterClass = (selected: boolean) =>
+    `min-h-11 px-3 rounded-[3px] border transition-colors ${
+      selected
+        ? 'bg-foreground text-background border-foreground'
+        : 'text-muted-foreground border-border hover:text-foreground hover:border-foreground'
+    }`;
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Subtle grid background */}
-      <div className="fixed inset-0 z-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 19px, currentColor 19px, currentColor 20px),
-                           repeating-linear-gradient(90deg, transparent, transparent 19px, currentColor 19px, currentColor 20px)`
-        }} 
-      />
+    <div className="page-width pt-10 pb-24 sm:pt-20">
+      <h1 className="page-title">Activity</h1>
 
-      {/* Main content */}
-      <div className="relative z-10">
-        {/* Hero Section */}
-        <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 lg:pt-16 pb-6 sm:pb-8">
-          {/* Decorative geometric shapes */}
-          <div className="absolute top-20 right-10 w-32 h-32 opacity-10 pointer-events-none">
-            <GeometricCircle color="teal" />
-          </div>
-          <div className="absolute bottom-10 left-10 w-28 h-28 opacity-10 pointer-events-none">
-            <GeometricSquare color="orange" />
-          </div>
-          
-          <div className="text-center space-y-6 max-w-3xl mx-auto">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-              Activity Feed
-            </h1>
-          </div>
-        </section>
-
-        {/* Year and Type Filters */}
-        <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 space-y-6">
-          {/* Year Filter */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2">Filter by Year</h3>
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={() => handleYearChange('all')}
-                  className={`px-3 py-1 border-2 font-mono text-sm transition-colors ${
-                    selectedYear === 'all'
-                      ? 'bg-primary text-primary-foreground border-foreground'
-                      : 'bg-background text-foreground border-border hover:border-foreground'
-                  }`}
-                >
-                  ALL YEARS
-                </button>
-                {availableYears.map((year) => (
-                  <button
-                    key={year}
-                    onClick={() => handleYearChange(year)}
-                    className={`px-3 py-1 border-2 font-mono text-sm transition-colors ${
-                      selectedYear === year
-                        ? 'bg-primary text-primary-foreground border-foreground'
-                        : 'bg-background text-foreground border-border hover:border-foreground'
-                    }`}
-                  >
-                    {year}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Type Filter */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2">Filter by Type</h3>
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={() => setSelectedType('all')}
-                  className={`px-3 py-1 border-2 font-mono text-sm transition-colors ${
-                    selectedType === 'all'
-                      ? 'bg-primary text-primary-foreground border-foreground'
-                      : 'bg-background text-foreground border-border hover:border-foreground'
-                  }`}
-                >
-                  ALL TYPES
-                </button>
-                <button
-                  onClick={() => setSelectedType('megabyte')}
-                  className={`px-3 py-1 border-2 font-mono text-sm transition-colors flex items-center gap-1.5 ${
-                    selectedType === 'megabyte'
-                      ? 'bg-orange-500 text-white border-orange-600'
-                      : 'bg-background text-foreground border-border hover:border-foreground'
-                  }`}
-                >
-                  <FileText className="w-4 h-4" />
-                  MEGABYTES
-                </button>
-                <button
-                  onClick={() => setSelectedType('byte')}
-                  className={`px-3 py-1 border-2 font-mono text-sm transition-colors flex items-center gap-1.5 ${
-                    selectedType === 'byte'
-                      ? 'bg-purple-500 text-white border-purple-600'
-                      : 'bg-background text-foreground border-border hover:border-foreground'
-                  }`}
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  BYTES
-                </button>
-                <button
-                  onClick={() => setSelectedType('photo')}
-                  className={`px-3 py-1 border-2 font-mono text-sm transition-colors flex items-center gap-1.5 ${
-                    selectedType === 'photo'
-                      ? 'bg-teal-500 text-white border-teal-600'
-                      : 'bg-background text-foreground border-border hover:border-foreground'
-                  }`}
-                >
-                  <Camera className="w-4 h-4" />
-                  PHOTOS
-                </button>
-              </div>
-            </div>
-
-            {/* Count */}
-            <div className="text-sm text-muted-foreground">
-              Showing <span className="font-semibold text-foreground">{filteredItems.length}</span> items
-            </div>
-          </div>
-        </section>
-
-        {/* Timeline */}
-        <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-16">
-          {itemsByMonth.map((monthGroup) => (
-            <div key={monthGroup.key} className="space-y-8">
-              {/* Month Header */}
-              <div className="flex items-center gap-4">
-                <h2 className="text-3xl font-bold text-foreground">{monthGroup.label}</h2>
-                <div className="flex-1 h-px bg-border/40"></div>
-                <span className="text-sm text-muted-foreground">
-                  {monthGroup.items.length} {monthGroup.items.length === 1 ? 'item' : 'items'}
-                </span>
-              </div>
-              
-              {/* Timeline Container */}
-              <div className="relative max-w-5xl">
-                {/* Vertical Timeline Line - VHS tape style */}
-                <div className="absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-primary/30 via-primary/50 to-primary/30 hidden md:block" />
-                
-                {/* Timeline Items */}
-                <div className="space-y-12 relative">
-                  {monthGroup.items.map((item, index) => {
-                    if (item.type === 'megabyte') {
-                      return (
-                        <MegabyteItem
-                          key={item.id}
-                          id={item.data.id}
-                          slug={item.data.slug}
-                          title={item.data.title}
-                          date={item.data.date}
-                          excerpt={item.data.excerpt}
-                          featuredImage={item.data.featuredImage}
-                          tags={item.data.tags}
-                        />
-                      );
-                    } else if (item.type === 'byte') {
-                      return (
-                        <ByteItem
-                          key={item.id}
-                          id={item.data.id}
-                          date={item.data.date}
-                          content={item.data.content}
-                          attachedMedia={item.data.attachedMedia}
-                          tags={item.data.tags}
-                          colorIndex={index}
-                        />
-                      );
-                    } else if (item.type === 'photo') {
-                      return item.data.photo ? (
-                        <DailyPhotoItem
-                          key={item.id}
-                          id={item.data.id}
-                          title={item.data.title}
-                          date={item.data.date}
-                          photo={item.data.photo}
-                          caption={item.data.caption}
-                          location={item.data.location}
-                        />
-                      ) : null;
-                    }
-                    return null;
-                  })}
-                </div>
-              </div>
-            </div>
+      <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+        <div role="group" aria-label="Filter by type" className="flex flex-wrap gap-2">
+          {TYPE_FILTERS.map(({ value, label }) => (
+            <button
+              key={value}
+              onClick={() => setSelectedType(value)}
+              aria-pressed={selectedType === value}
+              className={filterClass(selectedType === value)}
+            >
+              {label}
+            </button>
           ))}
-
-          {/* No results */}
-          {filteredItems.length === 0 && (
-            <div className="text-center py-20">
-              <p className="text-xl text-muted-foreground">
-                No activity found for {selectedYear}.
-              </p>
-            </div>
-          )}
-        </section>
-
-        {/* Bottom spacer */}
-        <div className="h-20"></div>
+        </div>
+        <div role="group" aria-label="Filter by year" className="flex flex-wrap gap-2">
+          {(['all', ...availableYears] as const).map((year) => (
+            <button
+              key={year}
+              onClick={() => handleYearChange(year)}
+              aria-pressed={selectedYear === year}
+              className={filterClass(selectedYear === year)}
+            >
+              {year === 'all' ? 'All years' : year}
+            </button>
+          ))}
+        </div>
       </div>
+
+      {itemsByMonth.map((monthGroup) => (
+        <section key={monthGroup.key} className="mt-14">
+          <h2 className="section-title mb-6">{monthGroup.label}</h2>
+          {monthGroup.items.map((item) => {
+            if (item.type === 'megabyte') return <MegabyteItem key={item.id} {...item.data} />;
+            if (item.type === 'byte') return <ByteItem key={item.id} {...item.data} />;
+            return item.data.photo ? (
+              <DailyPhotoItem key={item.id} {...item.data} photo={item.data.photo} />
+            ) : null;
+          })}
+        </section>
+      ))}
+
+      {filteredItems.length === 0 && (
+        <p className="mt-14 text-lg text-muted-foreground">Nothing here yet for that choice.</p>
+      )}
     </div>
   );
 }

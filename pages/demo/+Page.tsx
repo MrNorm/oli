@@ -307,7 +307,6 @@ export default function Page() {
               mainText="Beach Trip '88"
               mainTextColor="#ff9a76"
               subtitleText="California"
-              upsideDown={true}
             />
           </div>
         </section>

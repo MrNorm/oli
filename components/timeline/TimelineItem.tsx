@@ -1,41 +1,26 @@
 import { ReactNode } from 'react';
-import { RetroBadge } from '@/components/retro';
+import { formatDate } from '@/lib/utils';
 
 interface TimelineItemProps {
-  dotColor: string;
-  ringColor: string;
-  dateStampColor: string;
-  badgeVariant: 'orange' | 'teal' | 'purple';
-  badgeLabel: ReactNode;
+  label: string;
   date: string;
+  tags?: string[] | null;
+  /** Shown beside the words, or above them on a phone */
+  photo?: ReactNode;
   children: ReactNode;
 }
 
-export function TimelineItem({
-  dotColor,
-  ringColor,
-  dateStampColor,
-  badgeVariant,
-  badgeLabel,
-  date,
-  children,
-}: TimelineItemProps) {
+export function TimelineItem({ label, date, tags, photo, children }: TimelineItemProps) {
   return (
-    <div className="md:pl-20 relative group">
-      {/* Timeline dot */}
-      <div className={`hidden md:flex absolute left-6 top-3 w-5 h-5 ${dotColor} border-4 border-background rounded-full shadow-lg z-10 ring-2 ${ringColor}`} />
-      
-      {/* Date stamp */}
-      <div className="mb-3 flex items-center gap-3">
-        <div className={`inline-flex items-center gap-2 px-3 py-1 border-2 font-mono text-sm ${dateStampColor}`}>
-          {new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase()}
-        </div>
-        <RetroBadge variant={badgeVariant} className="text-xs">
-          {badgeLabel}
-        </RetroBadge>
+    <article className="flex flex-col gap-x-12 gap-y-8 border-t border-border py-6 sm:flex-row-reverse">
+      {photo}
+      <div className="min-w-0 flex-1 space-y-2">
+        {children}
+        <p className="text-[15px] text-muted-foreground">
+          {label}, <time dateTime={date} className="whitespace-nowrap">{formatDate(date)}</time>
+          {tags?.map((tag) => <span key={tag} className="ml-3">#{tag}</span>)}
+        </p>
       </div>
-      
-      {children}
-    </div>
+    </article>
   );
 }
